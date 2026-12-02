@@ -90,6 +90,12 @@ jobs:
             --limit "${{ inputs.limit }}" --article "${{ inputs.article }}" \
             --engine "${{ inputs.engine }}" --only-bad
 
+      - name: 修正音频 URL（历史行可能还指向已失效的 CDN 路径）
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+        run: python scripts/fix_audio_urls.py
+
       - name: 重算 content_hash 并重新导出
         env:
           STORAGE_BACKEND: github
