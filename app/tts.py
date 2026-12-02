@@ -678,12 +678,19 @@ def _kokoro_chunk_timings(
     cursor = 1                       # frames[0] 是 <bos>
     start = frames[0] * KOKORO_FRAME_SECONDS
     out: list[tuple[str, float, float]] = []
+    debug = bool(os.environ.get("TTS_DEBUG_CHUNKS"))
     for token in tokens:
         text = (getattr(token, "text", "") or "").strip()
         # 必须和 kokoro 送进模型的音素串同口径：en_tokenize 会拼上 whitespace，
         # 空格本身也占一个音素位，漏算就会让 cursor 落后、帧堆到末尾。
         phonemes = (getattr(token, "phonemes", "") or "") + (getattr(token, "whitespace", "") or "")
         kept = sum(1 for ch in phonemes if ch in vocab)
+        if debug:
+            print(
+                f"[diag] tok {text!r} phon={phonemes!r} kept={kept} cursor={cursor} "
+                f"start={start:.2f}s 周边帧={frames[cursor:cursor + max(kept, 1)][:8]}",
+                flush=True,
+            )
         if kept <= 0:
             continue                  # 没有可发声音素的 token 不占帧
         remaining = total - cursor

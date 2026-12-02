@@ -122,17 +122,42 @@ async def main() -> int:
         """
         return (asset.size_bytes or 0) / 6000.0
 
-    def looks_off(asset) -> bool:
-        """时长与体积明显不符。
+    def is_wav(asset) -> bool:
+        """WAV 是**格式**差异，不是时间轴错：跳过，别白跑一遍推理。
 
-        体积是时长的 6 倍以上时视为 WAV（Kokoro 早期回退格式：24kHz 16bit 单声道
-        ≈ 48000 B/s，正好是 MP3 48kbps 的 8 倍）。那是格式差异，不是时间轴错。
+        按后缀判，不按体积倍数猜。曾经用「体积 > 6 倍即视为 WAV」（24kHz 16bit
+        mono ≈ 48000 B/s = MP3 的 8 倍），结果把真实坏数据一起跳过了 ——
+        article 67 ja_n1 是 6.1 倍、article 112 ja_n2 是 14.6 倍，两条都被当成 WAV。
         """
+        return (getattr(asset, "file_path", "") or "").lower().endswith(".wav")
+
+    def coverage(asset) -> float:
+        """时间轴真正铺到的位置 / 音频总长。
+
+        比「时长对不对」更能抓住病灶：时间轴与 duration 同源，一起错的时候彼此
+        自洽（article 113 ja_n5 曾声明 14.97s、时间轴却只铺到 6.7s，两者都「自洽」），
+        只有和音频长度比才看得出来。取**倒数第二个**词的结束时刻 —— 最后一条为了让
+        进度条走满被拉长过，不算数。
+        """
+        tl = asset.timeline or []
+        real = asset.duration_ms / 1000.0
+        if len(tl) < 2 or real <= 0:
+            return 1.0
+        try:
+            covered = float(tl[-2].get("em", 0)) / 1000.0
+        except (TypeError, ValueError):
+            return 1.0
+        return covered / real
+
+    def looks_off(asset) -> bool:
+        """要么时长与体积明显不符，要么时间轴只铺了音频的前一段。"""
         est = audio_seconds(asset)
         real = asset.duration_ms / 1000.0
-        if not est or not real:
+        if not est or not real or is_wav(asset):
             return False
-        return abs(1 - real / est) > 0.18 and est < real * 6
+        if abs(1 - real / est) > 0.18:
+            return True
+        return coverage(asset) < 0.8
 
     # 顺序要紧：先筛「真的不一致」，再截 limit。反过来的话 --limit 3 可能
     # 正好截到 3 条本来就对的，筛完变成 0 条（踩过一次）。
@@ -162,8 +187,9 @@ async def main() -> int:
                 bad += 1
             print(f"    {'不一致' if off else '  ok  '} article {a.id:4d} / {v.level_code:7s} "
                   f"dur={real:7.2f}s tl_end={last_ms / 1000:7.2f}s "
-                  f"体积推算={est:7.2f}s ratio={ratio:4.2f} words={len(asset.timeline or [])}")
-        print(f"\n    其中与音频体积明显不符：{bad} / {len(rows)}")
+                  f"体积推算={est:7.2f}s ratio={ratio:4.2f} 覆盖={coverage(asset):4.2f} "
+                  f"words={len(asset.timeline or [])}")
+        print(f"\n    其中判为需要重算：{bad} / {len(rows)}")
         db.close()
         return 0
 
