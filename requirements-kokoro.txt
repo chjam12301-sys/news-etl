@@ -23,4 +23,9 @@ lameenc==1.8.4
 # "Failed initializing MeCab"。改用随包分发的 unidic-lite（~50MB，自带 mecabrc）更轻；
 # fugashi 在 unidic 缺失时回退 unidic-lite，故 CI 装完必须 `pip uninstall -y unidic`
 # （见 daily.yml 安装步骤）。
+#
+# 2026-12-02 起 fugashi / unidic-lite 已移入 requirements.txt：
+# 详情 payload 的 morphs 也要用它，而 republish / rehash 不装 kokoro 这套。
+# 这里保留声明（pip 幂等），保证单独安装本文件时日文 G2P 依然可用。
+fugashi>=1.4
 unidic-lite==1.0.8

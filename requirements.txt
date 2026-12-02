@@ -13,3 +13,9 @@ jinja2>=3.1
 boto3>=1.34
 psycopg[binary]>=3.1
 pytest>=8.0
+# 日语分词：详情 payload 的 morphs（词边界 / 词书形 / 汉字注音）由它产出，
+# 属于**基础**依赖而不是 TTS 专属——republish / rehash 这类不合成音频的流程也要用。
+# 不放进 requirements-kokoro.txt 的原因：那边整包是 torch 级重依赖，
+# 为了一个 50MB 的词典把整条发布链拖上去不划算。
+fugashi>=1.4
+unidic-lite==1.0.8

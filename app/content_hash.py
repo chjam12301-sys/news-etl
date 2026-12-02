@@ -160,6 +160,13 @@ def compute_content_hash(
     alt_fp = alternates_fingerprint(alternates)
     if alt_fp:
         payload["alt"] = alt_fp
+    # 日语详情附带 morphs（词素 + 词书形 + 汉字注音），英语为空。
+    # 这里放的是**schema 标记**而不是内容指纹：morphs 是 body 的纯函数，
+    # body 一变指纹就变，没必要再哈希一遍（那会让每次算 hash 都多跑一次分词）。
+    # 标记的唯一作用是让**存量日语内容重下一次**——否则 App 命中旧缓存，
+    # 老文章永远拿不到注音。改了注音/分词算法要 bump 这个值来强制刷新。
+    if lang == "ja":
+        payload["mx"] = 1
     return _digest(payload)
 
 

@@ -214,8 +214,11 @@ def _version_summary(v: ArticleVersion, a: Article, base: str, rev: str = "") ->
 
 
 def _version_detail(v: ArticleVersion, a: Article, base: str, rev: str = "") -> dict[str, Any]:
+    from .morphs import japanese_morphs
     from .tts import normalize_for_tts
 
+    # 只算一次：时间轴、morphs、App 高亮三者必须共用同一份坐标系。
+    text = normalize_for_tts(v.body)
     d = _version_summary(v, a, base, rev)
     d.update(
         {
@@ -229,7 +232,10 @@ def _version_detail(v: ArticleVersion, a: Article, base: str, rev: str = "") -> 
             "body_zh": "\n\n".join(v.paragraphs_zh) if v.paragraphs_zh else "",
             # 时间轴 cs/ce 的坐标系：段落换行被压成空格后的单行文本。
             # App 端高亮必须用这个字段，不能直接用 body。
-            "text": normalize_for_tts(v.body),
+            "text": text,
+            # 日语词素：词边界 + 词书形 + 汉字注音（见 app/morphs.py）。
+            # 英语留空数组，App 侧据此判断走哪套匹配逻辑。
+            "morphs": japanese_morphs(text) if v.lang == "ja" else [],
             "vocab": v.vocab or [],
             # 注意：这里**不能**再带 title_original / summary_original / body_original。
             # 2026-10-27 源换成中文媒体后发现，这三个字段一直随详情 JSON 公开到 CDN，

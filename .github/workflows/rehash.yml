@@ -1,0 +1,72 @@
+name: 重算内容指纹
+
+# 什么时候需要
+# ----------
+# content_hash 的**计算规则**变了（新增字段、改了参与哈希的范围），存量内容的
+# 指纹就必须跟着重算一遍，否则 App 会认为「内容没变」而继续用旧缓存。
+#
+# 2026-12-02 的 morphs 就是这种情况：日语详情新增词素 + 汉字注音，
+# 正文一个字没动，但 App 不重下就永远拿不到注音。hash 里加了 schema 标记（mx）
+# 让 396 个日语版本重算一次，英语不受影响。
+#
+# 与 republish 的区别：republish 只重建索引和指针；本流程会重写 content_hash
+# 并重新导出全部详情 JSON，所以必须先跑它，再让 App 刷新。
+on:
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: '只打印差异，不写库、不导出'
+        required: false
+        default: 'false'
+
+# 与每日流水线共用并发组，避免同时写 content/
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  rehash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 安装依赖
+        # requirements.txt 已包含 fugashi + unidic-lite：日语 morphs 在这里现算，
+        # 没有词典就会导出空数组，App 拿不到注音。
+        run: pip install -r requirements.txt
+
+      - name: 重算并导出
+        env:
+          STORAGE_BACKEND: github
+          GITHUB_CONTENT_REPO: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.event.repository.default_branch }}
+          GITHUB_KEEP_DAYS: "14"
+          PUBLIC_BASE_URL: https://cdn.jsdelivr.net/gh/${{ github.repository }}@main/content
+
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          IN_DRY: ${{ inputs.dry }}
+        run: |
+          if [ "$IN_DRY" = "true" ]; then
+            python scripts/rehash.py --dry
+          else
+            python scripts/rehash.py
+          fi
