@@ -10,6 +10,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import math
 import os
 import re
 from dataclasses import dataclass, field
@@ -645,9 +646,13 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
         raise RuntimeError(
             f"Kokoro 时间轴短于音频：timeline {duration:.2f}s / audio {audio_secs:.2f}s"
         )
+    # 时长向上取整到毫秒：端侧对 `timeline 末端 > audio.duration` 是硬校验，
+    # 而两边都会做一次截断（这里是 round(3) 再乘 1000，那里是 toLong()），
+    # 恰好落在 .xxxx5 上就会差 1ms 把整篇判成坏数据。ceil 一次到底。
+    safe_duration = math.ceil(max(duration, audio_secs) * 1000) / 1000
     return TTSResult(
         audio_bytes=audio_bytes,
-        duration=round(max(duration, audio_secs), 3),
+        duration=safe_duration,
         timings=timings,
         engine="kokoro",
         voice=voice,
