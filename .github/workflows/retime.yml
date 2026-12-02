@@ -27,6 +27,10 @@ on:
         description: '只处理这一篇文章 id（0=不限；用于修单篇的音频落地）'
         required: false
         default: '0'
+      debug:
+        description: '1=打印 chunk/对齐诊断（排障用，平时留 0）'
+        required: false
+        default: '0'
 
 concurrency:
   group: daily-news
@@ -76,6 +80,7 @@ jobs:
 
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           TTS_ENGINE: kokoro
+          TTS_DEBUG_CHUNKS: ${{ inputs.debug == '1' && '1' || '' }}
         run: |
           python scripts/retime_audio.py --lang "${{ inputs.lang }}" \
             --limit "${{ inputs.limit }}" --article "${{ inputs.article }}" --only-bad
