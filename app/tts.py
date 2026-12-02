@@ -8,6 +8,8 @@ edge-tts 免费、无需鉴权，且流式返回 WordBoundary 事件（offset/du
 from __future__ import annotations
 
 import asyncio
+import bisect
+import difflib
 import json
 import logging
 import math
@@ -146,86 +148,73 @@ def _nfkc_same_len(text: str) -> str:
     return norm if len(norm) == len(text) else text
 
 
-def _anchor_and_spread(
+def _sequence_spans(
     boundaries: list[dict[str, Any]], hay: str, dropped: list[str]
 ) -> list[tuple[int, int, float, float]]:
-    """日语对齐：find 命中的当锚点，没命中的按字符比例铺进相邻锚点之间。
+    """日语对齐：把「语音侧的字符流」和正文做字符级序列对齐（不再用 find 猜位置）。
 
-    返回的 (cs, ce, t0, t1) 覆盖整段文本、char 区间单调不重叠、时间单调不减。
+    为什么不用 find：日语 boundary 的文本是**读音**，`34` 可能变成 `三`/`十`/`四`，
+    `20日` 变成 `二十日`，句号还可能输出成 ASCII `.`。find 一旦在某个词上「跳远」
+    （比如 ASCII 句点找上了 `16.5` 的小数点），cursor 就再也回不来 —— 后面每条都
+    错过真正的位置，最后整段文本被前几秒的 boundary 吃掉，时间轴只剩音频的 0.1–0.3。
+
+    这里改用 `difflib.SequenceMatcher` 做字符级对齐：匹配上的字符给出精确锚点，
+    没匹配上的（读音、全角、异体）由前后锚点自然过渡。每个 boundary 的字符区间由
+    它在「拼接后的读音流」里的位置换算过来，因此**天然单调、不重叠、覆盖全文**。
+
+    时间仍然用 boundary 自己的 offset/duration（那才是音频的真实节奏）。
     """
-    n = len(hay)
-    # 先给每条 boundary 定锚点（None = 没命中）
-    items: list[tuple[str, float, float] | None] = []
-    anchors: list[tuple[int, int, float, float] | None] = []
-    cursor = 0
+    items: list[tuple[str, float, float]] = []
     for b in boundaries:
         btext = (b.get("text") or "").strip()
         if not btext:
             continue
-        key = _align_key(btext)
         start = b.get("offset", 0) / TICKS_PER_SECOND
         dur = b.get("duration", 0) / TICKS_PER_SECOND
-        items.append((key, start, start + max(dur, 0.04)))
-        idx = hay.find(key, cursor)
-        if idx == -1:
-            anchors.append(None)
-            if len(dropped) < 8:
-                dropped.append(btext)
-            continue
-        anchors.append((idx, idx + len(key), start, start + max(dur, 0.04)))
-        cursor = idx + len(key)
+        items.append((_align_key(btext), start, start + max(dur, 0.04)))
+    if not items:
+        return []
+
+    joined = "".join(k for k, _s, _e in items)
+    sm = difflib.SequenceMatcher(None, hay, joined, autojunk=False)
+    # 读音流下标 → 正文字符下标（只保留匹配上的位置）
+    pos: list[tuple[int, int]] = []
+    for i, j, size in sm.get_matching_blocks():
+        for k in range(size):
+            pos.append((j + k, i + k))
+    if not pos:
+        return []
+    js = [p[0] for p in pos]
+
+    def hay_at(j: int) -> int:
+        """读音流第 j 个字符对应正文的哪个位置（取最近的已匹配点）。"""
+        k = bisect.bisect_left(js, j)
+        if k < len(pos):
+            return pos[k][1]
+        return pos[-1][1] + 1
+
+    # 每条 boundary 在正文里的**起点**：取它在读音流里的位置，换算到最近的正文字符。
+    # 然后一条的终点就是下一条的起点 —— 这样「ぶん」「ます」这类词不会被拆成单字，
+    # 读音 token（三/十/四）也自然吃掉它那一小段。
+    starts: list[int] = []
+    offset = 0
+    for key, _t0, _t1 in items:
+        starts.append(hay_at(offset))
+        offset += len(key)
+    for i in range(1, len(starts)):
+        starts[i] = max(starts[i], starts[i - 1])
 
     spans: list[tuple[int, int, float, float]] = []
-    i = 0
-    while i < len(anchors):
-        anchor = anchors[i]
-        if anchor is not None:
-            spans.append(anchor)
-            i += 1
+    for i, (key, t0, t1) in enumerate(items):
+        cs = starts[i]
+        ce = starts[i + 1] if i + 1 < len(starts) else len(hay)
+        if cs >= len(hay) or ce <= cs:
+            # 已经吃到正文末尾：这一条没有字符可放，时间点交给下一条
+            if len(dropped) < 8:
+                dropped.append(key)
             continue
-        j = i
-        while j < len(anchors) and anchors[j] is None:
-            j += 1
-        prev = spans[-1] if spans else None
-        nxt = anchors[j] if j < len(anchors) else None
-        cs = prev[1] if prev else 0
-        ce = nxt[0] if nxt else n
-        t0 = prev[3] if prev else 0.0
-        # 尾部没有下一个锚点时，用最后一条 boundary 的结束时刻当上界 —— 它已经被
-        # 拉到音频末端，于是这段字会摊在整个剩余音频上，而不是全压在最后一个词上。
-        t1 = nxt[2] if nxt else items[j - 1][2]
-        keys = [items[k][0] for k in range(i, j) if items[k] is not None]
-        spans.extend(_spread_chars(keys, cs, ce, max(t0, 0.0), max(t1, t0)))
-        i = j
+        spans.append((cs, min(ce, len(hay)), t0, t1))
     return spans
-
-
-def _spread_chars(
-    keys: list[str], cs: int, ce: int, t0: float, t1: float
-) -> list[tuple[int, int, float, float]]:
-    """把 keys 按字符数比例铺进 [cs, ce)，时间在 [t0, t1] 上线性插值。
-
-    没有字符空间（缺口已被相邻锚点占满）时返回空 —— 这些 boundary 的时间点确实
-    无处安放，忽略比错位更安全。
-    """
-    if ce <= cs or not keys:
-        return []
-    total = sum(max(len(k), 1) for k in keys) or 1
-    span = max(t1 - t0, 0.0)
-    out: list[tuple[int, int, float, float]] = []
-    acc_chars = 0
-    acc_secs = 0.0
-    for key in keys:
-        share = max(len(key), 1)
-        start_c = cs + acc_chars * (ce - cs) // total
-        acc_chars += share
-        end_c = cs + acc_chars * (ce - cs) // total if acc_chars < total else ce
-        s = t0 + acc_secs
-        acc_secs += span * share / total
-        e = t1 if acc_chars >= total else t0 + acc_secs
-        if end_c > start_c:
-            out.append((start_c, end_c, s, max(e, s + 0.02)))
-    return out
 
 
 def _map_boundaries_to_text(
@@ -265,7 +254,7 @@ def _map_boundaries_to_text(
     spans: list[tuple[int, int, float, float]] = []  # (cs, ce, t_start, t_end)
     dropped: list[str] = []
     if sequential:
-        spans = _anchor_and_spread(boundaries, hay, dropped)
+        spans = _sequence_spans(boundaries, hay, dropped)
     else:
         cursor = 0
         for b in boundaries:
