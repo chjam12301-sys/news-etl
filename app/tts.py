@@ -134,6 +134,7 @@ def _map_boundaries_to_text(
     # 1) 精确子串定位
     spans: list[tuple[int, int, float, float]] = []  # (cs, ce, t_start, t_end)
     cursor = 0
+    dropped: list[str] = []
     for b in boundaries:
         btext = (b.get("text") or "").strip()
         if not btext:
@@ -142,11 +143,23 @@ def _map_boundaries_to_text(
         if idx == -1:
             idx = spoken.find(btext)
             if idx == -1 or idx < cursor:
+                if len(dropped) < 8:
+                    dropped.append(btext)
                 continue
         start = b.get("offset", 0) / TICKS_PER_SECOND
         dur = b.get("duration", 0) / TICKS_PER_SECOND
         spans.append((idx, idx + len(btext), start, start + max(dur, 0.04)))
         cursor = idx + len(btext)
+
+    if os.environ.get("TTS_DEBUG_CHUNKS"):
+        # 排障用：文本匹配失败会让时间轴停在最后一个匹配上的词上（时间本身没错），
+        # 与「分帧丢时间」是两种完全不同的病因，必须能分开看。
+        log.info(
+            "[tts] map: boundaries=%d spans=%d dropped=%d first=%r spoken=%d last_ce=%d last_t=%.2f",
+            len(boundaries), len(spans), len(dropped), dropped,
+            len(spoken), spans[-1][1] if spans else -1,
+            spans[-1][3] if spans else 0.0,
+        )
 
     if not spans:
         return []
