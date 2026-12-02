@@ -31,6 +31,10 @@ on:
         description: '1=打印 chunk/对齐诊断（排障用，平时留 0）'
         required: false
         default: '0'
+      engine:
+        description: '只重算哪种引擎：kokoro / edge-tts / all（默认 kokoro）'
+        required: false
+        default: 'kokoro'
 
 concurrency:
   group: daily-news
@@ -83,7 +87,8 @@ jobs:
           TTS_DEBUG_CHUNKS: ${{ inputs.debug == '1' && '1' || '' }}
         run: |
           python scripts/retime_audio.py --lang "${{ inputs.lang }}" \
-            --limit "${{ inputs.limit }}" --article "${{ inputs.article }}" --only-bad
+            --limit "${{ inputs.limit }}" --article "${{ inputs.article }}" \
+            --engine "${{ inputs.engine }}" --only-bad
 
       - name: 重算 content_hash 并重新导出
         env:
