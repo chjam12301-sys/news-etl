@@ -51,6 +51,10 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install -r requirements-kokoro.txt
+          # 与 daily.yml 同因：misaki[ja] 拉的是空壳 unidic（词典要另下 770MB），
+          # 在它存在时 fugashi 会优先选它并报 Failed initializing MeCab。
+          # 卸掉，让 fugashi 回退到自带 mecabrc 的 unidic-lite。
+          pip uninstall -y unidic || true
 
       - name: 重算时间轴
         env:

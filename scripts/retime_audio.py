@@ -76,7 +76,7 @@ async def main() -> int:
     from sqlalchemy.orm import selectinload
 
     from app.audio_store import AUDIO_CONTENT_TYPES, sniff_audio
-    from app.db import Article, ArticleVersion, AudioAsset, SessionLocal, init_db
+    from app.db import Article, ArticleVersion, SessionLocal, init_db
     from app.storage import audio_key, get_storage
     from app.tts import synthesize
 
@@ -124,22 +124,17 @@ async def main() -> int:
             ext, ctype = AUDIO_CONTENT_TYPES[fmt]
             key = audio_key(v.article_id, v.level_code, ext)
             obj = storage.put(key, res.audio_bytes, content_type=ctype)
-            db.delete(v.audio)
-            db.flush()
-            db.add(
-                AudioAsset(
-                    version_id=v.id,
-                    lang=v.lang,
-                    voice=res.voice,
-                    file_path=key,
-                    public_url=obj.url or "",
-                    duration_ms=int(res.duration * 1000),
-                    size_bytes=len(res.audio_bytes),
-                    timeline=res.timeline_dict(),
-                    boundaries=res.boundaries_dict(),
-                    engine=res.engine,
-                )
-            )
+            # 就地更新而不是 delete + add：audio_assets 上有 (version_id, voice)
+            # 唯一约束，同一事务里删完再插容易撞上未提交的旧行。
+            asset = v.audio
+            asset.voice = res.voice
+            asset.file_path = key
+            asset.public_url = obj.url or ""
+            asset.duration_ms = int(res.duration * 1000)
+            asset.size_bytes = len(res.audio_bytes)
+            asset.timeline = res.timeline_dict()
+            asset.boundaries = res.boundaries_dict()
+            asset.engine = res.engine
             db.commit()
             ok += 1
             if abs(old_ms - int(res.duration * 1000)) > 250:
