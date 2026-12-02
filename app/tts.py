@@ -714,6 +714,16 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
     alignments = _map_boundaries_to_text(boundaries, spoken)
     if not alignments:
         raise RuntimeError("Kokoro 时间戳无法对齐到文本")
+
+    # 尾部对齐：misaki 会把数字和符号输出成**读音 token**（正文 `1998` → 分词结果
+    # `千`/`九`/`百`/`九`/`十`/`八`），这些词在正文里 find 不到，会在对齐阶段被丢掉，
+    # 时间也跟着丢。极端例子 article 65 ja_n3：153 条 boundary 只匹配上 21 条，
+    # 时间轴停在 13.3 秒而音频 36.7 秒。把最后一条对齐结果拉到音频末端，
+    # 至少保证总时长、进度条、句循环的时间基准是对的（最后一个词会亮到结尾）。
+    if audio_secs > 0 and alignments[-1][2] < audio_secs:
+        word, start, _end = alignments[-1]
+        alignments[-1] = (word, start, audio_secs)
+
     timings = _build_char_index(spoken, alignments)
     duration = timings[-1].end if timings else 0.0
     # no-silent-tts 的延伸：时间轴**短于**音频等于坏数据（App 上表现为进度条提前
