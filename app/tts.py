@@ -154,11 +154,11 @@ def _map_boundaries_to_text(
     if os.environ.get("TTS_DEBUG_CHUNKS"):
         # 排障用：文本匹配失败会让时间轴停在最后一个匹配上的词上（时间本身没错），
         # 与「分帧丢时间」是两种完全不同的病因，必须能分开看。
-        log.info(
-            "[tts] map: boundaries=%d spans=%d dropped=%d first=%r spoken=%d last_ce=%d last_t=%.2f",
-            len(boundaries), len(spans), len(dropped), dropped,
-            len(spoken), spans[-1][1] if spans else -1,
-            spans[-1][3] if spans else 0.0,
+        print(
+            f"[diag] map boundaries={len(boundaries)} spans={len(spans)} dropped={len(dropped)} "
+            f"first_dropped={dropped} spoken={len(spoken)} "
+            f"last_ce={spans[-1][1] if spans else -1} last_t={(spans[-1][3] if spans else 0.0):.2f}",
+            flush=True,
         )
 
     if not spans:
@@ -588,9 +588,9 @@ def _kokoro_chunk_timings(
     # 此时整体改用字符比例 —— 精度差一点，但字幕不会在三分之一处停住。
     if audio_secs > 0 and (not out or out[-1][2] < audio_secs * 0.7):
         covered = out[-1][2] if out else 0.0
-        log.warning(
-            "[tts] pred_dur 仅覆盖 %.0f%%（%.2f/%.2fs），该 chunk 改用字符比例分帧",
-            100 * covered / audio_secs, covered, audio_secs,
+        print(
+            f"[diag] pred_dur 仅覆盖 {100 * covered / audio_secs:.0f}%（{covered:.2f}/{audio_secs:.2f}s），"
+            f"该 chunk 改用字符比例分帧", flush=True,
         )
         return _proportional_timings(tokens, audio_secs)
     return out
@@ -646,14 +646,14 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
                         if ch in vocab)
                     for t in (toks or [])
                 )
-                log.info(
-                    "[tts] chunk#%d audio=%.2fs tokens=%s pred_dur=%s frames=%s kept=%s first=%r last=%r",
-                    index, len(audio) / KOKORO_SAMPLE_RATE, len(toks) if toks else 0,
-                    len(pdur) if pdur is not None else None,
-                    int(sum(int(v) for v in pdur.tolist())) if pdur is not None else None,
-                    kept,
-                    (getattr(toks[0], "text", "") if toks else ""),
-                    (getattr(toks[-1], "text", "") if toks else ""),
+                print(
+                    f"[diag] chunk#{index} audio={len(audio) / KOKORO_SAMPLE_RATE:.2f}s "
+                    f"tokens={len(toks) if toks else 0} "
+                    f"pred_dur={len(pdur) if pdur is not None else None} "
+                    f"frames={int(sum(int(v) for v in pdur.tolist())) if pdur is not None else None} "
+                    f"kept={kept} first={getattr(toks[0], 'text', '') if toks else ''!r} "
+                    f"last={getattr(toks[-1], 'text', '') if toks else ''!r}",
+                    flush=True,
                 )
             chunks_audio.append(audio)
             if lang == "ja" and toks:
