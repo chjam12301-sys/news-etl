@@ -113,8 +113,6 @@ async def main() -> int:
         rows = [(v, a) for v, a in rows if a.id == args.article]
     if args.engine != "all":
         rows = [(v, a) for v, a in rows if (v.audio.engine or "") == args.engine]
-    if args.limit:
-        rows = rows[: args.limit]
 
     def audio_seconds(asset) -> float:
         """用文件体积反推真实秒数（MP3 48kbps mono ≈ 6000 B/s）。
@@ -125,16 +123,25 @@ async def main() -> int:
         return (asset.size_bytes or 0) / 6000.0
 
     def looks_off(asset) -> bool:
-        """时长与体积明显不符。体积是时长的 8 倍以上时视为 WAV（早期回退格式），
-        那是格式差异不是时间轴错，别误伤。"""
+        """时长与体积明显不符。
+
+        体积是时长的 6 倍以上时视为 WAV（Kokoro 早期回退格式：24kHz 16bit 单声道
+        ≈ 48000 B/s，正好是 MP3 48kbps 的 8 倍）。那是格式差异，不是时间轴错。
+        """
         est = audio_seconds(asset)
         real = asset.duration_ms / 1000.0
         if not est or not real:
             return False
-        return abs(1 - real / est) > 0.18 and est < real * 8
+        return abs(1 - real / est) > 0.18 and est < real * 6
 
-    if args.only_bad:
+    # 顺序要紧：先筛「真的不一致」，再截 limit。反过来的话 --limit 3 可能
+    # 正好截到 3 条本来就对的，筛完变成 0 条（踩过一次）。
+    # 点名了 --article 时以点名为准：那篇可能 DB 已自洽、但音频文件没落地
+    # （传错存储地址那次），只按体积筛会漏掉它。
+    if args.only_bad and not args.article:
         rows = [(v, a) for v, a in rows if looks_off(v.audio)]
+    if args.limit:
+        rows = rows[: args.limit]
 
     print(f"  存储: {storage.name}（音频）")
     print(f"  待重算 {len(rows)} 个版本（lang={args.lang} engine={args.engine}）\n")
