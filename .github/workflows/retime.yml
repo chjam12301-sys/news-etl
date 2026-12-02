@@ -23,6 +23,10 @@ on:
         description: '最多处理多少个版本（0=全部，先小批量验证）'
         required: false
         default: '0'
+      article:
+        description: '只处理这一篇文章 id（0=不限；用于修单篇的音频落地）'
+        required: false
+        default: '0'
 
 concurrency:
   group: daily-news
@@ -31,7 +35,7 @@ concurrency:
 jobs:
   retime:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
 
     permissions:
       contents: write
@@ -73,7 +77,8 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           TTS_ENGINE: kokoro
         run: |
-          python scripts/retime_audio.py --lang "${{ inputs.lang }}" --limit "${{ inputs.limit }}"
+          python scripts/retime_audio.py --lang "${{ inputs.lang }}" \
+            --limit "${{ inputs.limit }}" --article "${{ inputs.article }}" --only-bad
 
       - name: 重算 content_hash 并重新导出
         env:

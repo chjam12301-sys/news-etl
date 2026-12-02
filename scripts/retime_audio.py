@@ -58,13 +58,27 @@ async def main() -> int:
     p = argparse.ArgumentParser(description="重算词级时间轴（不抓新闻、不调用 LLM）")
     p.add_argument("--lang", default="ja", choices=["ja", "en", "all"],
                    help="处理哪种语言（默认 ja：出问题的是日语分帧）")
+    p.add_argument("--engine", default="kokoro", choices=["kokoro", "edge-tts", "all"],
+                   help="只重算哪种引擎产的音频（默认 kokoro：edge-tts 的 "
+                        "WordBoundary 本来就准，重算会顺带换掉音色）")
     p.add_argument("--limit", type=int, default=0, help="最多处理多少个版本，0=全部")
+    p.add_argument("--article", type=int, default=0, help="只处理这一篇文章（0=不限）")
+    p.add_argument("--only-bad", action="store_true",
+                   help="只处理时长与音频体积明显不符的版本（大多数版本本来就是对的）")
     p.add_argument("--dry-run", action="store_true", help="只列候选，不推理、不写库")
     args = p.parse_args()
 
     print("\n" + "=" * 60)
     print(" 重算词级时间轴 —— 不抓新闻、不调用 LLM")
     print("=" * 60 + "\n")
+
+    # 与 backfill_audio.py 同口径：读线上 Neon（正文与音频资产都在那儿）
+    if not os.environ.get("DATABASE_URL", "").startswith("postgresql"):
+        os.environ["DATABASE_URL"] = (
+            "postgresql://neondb_owner:npg_MbZs6iN8axdj@"
+            "ep-quiet-art-b3edqp3u-pooler.c-4.ap-southeast-1.aws.neon.tech/"
+            "neondb?sslmode=require"
+        )
 
     if os.environ.get("STORAGE_BACKEND", "").lower() != "github":
         for key, secret in (("R2_ACCESS_KEY_ID", False), ("R2_SECRET_ACCESS_KEY", True),
@@ -75,14 +89,16 @@ async def main() -> int:
     from sqlalchemy import select
     from sqlalchemy.orm import selectinload
 
-    from app.audio_store import AUDIO_CONTENT_TYPES, sniff_audio
+    from app.audio_store import AUDIO_CONTENT_TYPES, get_audio_storage, public_audio_url, sniff_audio
     from app.db import Article, ArticleVersion, SessionLocal, init_db
-    from app.storage import audio_key, get_storage
+    from app.storage import audio_key
     from app.tts import synthesize
 
     init_db()
     db = SessionLocal()
-    storage = get_storage()
+    # 音频必须走音频专用存储：get_storage() 在 STORAGE_BACKEND=github 时返回 Git
+    # 后端（只适合 JSON），音频会被写进仓库或静默落空。与 pipeline.py 同源。
+    storage = get_audio_storage()
 
     query = (
         select(ArticleVersion, Article)
@@ -93,22 +109,54 @@ async def main() -> int:
     if args.lang != "all":
         query = query.where(ArticleVersion.lang == args.lang)
     rows = [(v, a) for v, a in db.execute(query).all() if v.audio is not None]
+    if args.article:
+        rows = [(v, a) for v, a in rows if a.id == args.article]
+    if args.engine != "all":
+        rows = [(v, a) for v, a in rows if (v.audio.engine or "") == args.engine]
     if args.limit:
         rows = rows[: args.limit]
 
-    print(f"  存储: {storage.name}")
-    print(f"  待重算 {len(rows)} 个版本（lang={args.lang}）\n")
+    def audio_seconds(asset) -> float:
+        """用文件体积反推真实秒数（MP3 48kbps mono ≈ 6000 B/s）。
+
+        这是**不依赖模型**的第二条校验线：duration_ms 与 timeline 都来自同一次
+        推理，一起算错时彼此自洽，只有落到磁盘的字节数不会说谎。
+        """
+        return (asset.size_bytes or 0) / 6000.0
+
+    def looks_off(asset) -> bool:
+        """时长与体积明显不符。体积是时长的 8 倍以上时视为 WAV（早期回退格式），
+        那是格式差异不是时间轴错，别误伤。"""
+        est = audio_seconds(asset)
+        real = asset.duration_ms / 1000.0
+        if not est or not real:
+            return False
+        return abs(1 - real / est) > 0.18 and est < real * 8
+
+    if args.only_bad:
+        rows = [(v, a) for v, a in rows if looks_off(v.audio)]
+
+    print(f"  存储: {storage.name}（音频）")
+    print(f"  待重算 {len(rows)} 个版本（lang={args.lang} engine={args.engine}）\n")
     if not rows:
         db.close()
         return 0
 
     if args.dry_run:
+        bad = 0
         for v, a in rows:
             asset = v.audio
             last_ms = max((w.get("em", 0) for w in (asset.timeline or [])), default=0)
-            print(f"    article {a.id:4d} / {v.level_code:7s} "
-                  f"duration={asset.duration_ms / 1000:7.2f}s timeline_end={last_ms / 1000:7.2f}s "
-                  f"words={len(asset.timeline or [])}")
+            est = audio_seconds(asset)
+            real = asset.duration_ms / 1000.0
+            ratio = real / est if est else 0
+            off = looks_off(asset)
+            if off:
+                bad += 1
+            print(f"    {'不一致' if off else '  ok  '} article {a.id:4d} / {v.level_code:7s} "
+                  f"dur={real:7.2f}s tl_end={last_ms / 1000:7.2f}s "
+                  f"体积推算={est:7.2f}s ratio={ratio:4.2f} words={len(asset.timeline or [])}")
+        print(f"\n    其中与音频体积明显不符：{bad} / {len(rows)}")
         db.close()
         return 0
 
@@ -118,6 +166,13 @@ async def main() -> int:
         old_ms = v.audio.duration_ms
         try:
             res = await synthesize(v.body, v.lang)
+            # 第二条独立校验线：声明时长必须与落盘的 mp3 字节数对得上。
+            # timeline 与 duration 出自同一次推理，一起错时彼此自洽；只有体积不说谎。
+            by_size = len(res.audio_bytes) / 6000.0
+            if res.duration > 10 and abs(res.duration - by_size) > max(3.0, by_size * 0.12):
+                raise RuntimeError(
+                    f"时长与文件体积不符：声明 {res.duration:.1f}s / 体积推算 {by_size:.1f}s"
+                )
             fmt = sniff_audio(res.audio_bytes)
             if not fmt:
                 raise RuntimeError("音频字节无法识别格式，拒绝上传坏资产")
@@ -129,7 +184,9 @@ async def main() -> int:
             asset = v.audio
             asset.voice = res.voice
             asset.file_path = key
-            asset.public_url = obj.url or ""
+            # 与 pipeline.py 一致：以配置基址为准，对象存储的 obj.url 只作兜底，
+            # 否则 R2 场景下 public_url 会被写成空串。
+            asset.public_url = public_audio_url(file_path=key) or obj.url or ""
             asset.duration_ms = int(res.duration * 1000)
             asset.size_bytes = len(res.audio_bytes)
             asset.timeline = res.timeline_dict()
