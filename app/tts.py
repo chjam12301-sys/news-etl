@@ -483,8 +483,34 @@ KOKORO_FRAME_SECONDS = 0.025
 KOKORO_SAMPLE_RATE = 24000
 
 
+def _proportional_timings(tokens: list[Any], audio_secs: float) -> list[tuple[str, float, float]]:
+    """按字符数把整段音频时长摊给各 token。
+
+    兜底用：当 pred_dur 分帧失效（某个 chunk 一个 token 都没认领到帧）时，
+    至少让这段音频在时间轴上有人认领，而不是整块消失。精度不如 pred_dur
+    （汉字与假名的单位时长不同，误差约 ±10%），但比「时间轴只有音频的 1/3」
+    好得多，而且保证 100% 覆盖。
+    """
+    if audio_secs <= 0:
+        return []
+    items = [(t.text.strip(), max(1, len(t.text.strip()))) for t in tokens if (getattr(t, "text", "") or "").strip()]
+    if not items:
+        return []
+    total = sum(w for _, w in items)
+    out: list[tuple[str, float, float]] = []
+    acc = 0.0
+    for text, weight in items:
+        end = acc + audio_secs * weight / total
+        out.append((text, acc, end))
+        acc = end
+    # 浮点累加收尾，保证末端精确等于音频时长
+    if out:
+        out[-1] = (out[-1][0], out[-1][1], audio_secs)
+    return out
+
+
 def _kokoro_chunk_timings(
-    tokens: list[Any], pred_dur: Any, vocab: dict[str, Any]
+    tokens: list[Any], pred_dur: Any, vocab: dict[str, Any], audio_secs: float = 0.0
 ) -> list[tuple[str, float, float]]:
     """给一个合成 chunk 里的每个 token 算出 (文本, 起始秒, 结束秒)。
 
@@ -543,6 +569,17 @@ def _kokoro_chunk_timings(
     if out and cursor < total:
         # 尾部残余帧（<eos> 等）并进最后一条，让时间轴末端对齐音频总长
         out[-1] = (out[-1][0], out[-1][1], start + sum(frames[cursor:]) * KOKORO_FRAME_SECONDS)
+
+    # 兜底：这套 chunk 的 token 与 pred_dur 严重错位时（vocab 外的音素把帧吃光、
+    # 或者 misaki 给的 token 根本没音素），pred_dur 只能覆盖音频的一小段。
+    # 此时整体改用字符比例 —— 精度差一点，但字幕不会在三分之一处停住。
+    if audio_secs > 0 and (not out or out[-1][2] < audio_secs * 0.7):
+        covered = out[-1][2] if out else 0.0
+        log.warning(
+            "[tts] pred_dur 仅覆盖 %.0f%%（%.2f/%.2fs），该 chunk 改用字符比例分帧",
+            100 * covered / audio_secs, covered, audio_secs,
+        )
+        return _proportional_timings(tokens, audio_secs)
     return out
 
 
@@ -607,7 +644,10 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
                 )
             chunks_audio.append(audio)
             if lang == "ja" and toks:
-                for txt, st, et in _kokoro_chunk_timings(toks, getattr(result, "pred_dur", None), vocab):
+                for txt, st, et in _kokoro_chunk_timings(
+                    toks, getattr(result, "pred_dur", None), vocab,
+                    audio_secs=len(audio) / KOKORO_SAMPLE_RATE,
+                ):
                     boundaries.append(
                         {
                             "offset": int((offset_sec + st) * TICKS_PER_SECOND),
@@ -631,6 +671,15 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
             offset_sec += len(audio) / KOKORO_SAMPLE_RATE
         if not chunks_audio:
             raise RuntimeError("Kokoro 未返回音频（模型推理失败或文本为空）")
+        # 尾部对齐：最后一个 chunk 没有可用 token（toks 为空）时，上面的循环一条
+        # boundary 都不会产出，时间轴会停在前一段末尾。把最后一条 boundary 的时长
+        # 拉到音频总长，词边界不动，只是最后一个词一直亮到结尾。
+        if boundaries and offset_sec > 0:
+            last = boundaries[-1]
+            want = int(offset_sec * TICKS_PER_SECOND)
+            have = last["offset"] + last["duration"]
+            if want > have:
+                last["duration"] = want - last["offset"]
         full = np.concatenate(chunks_audio) if len(chunks_audio) > 1 else chunks_audio[0]
         full = np.asarray(full, dtype=np.float32)
         audio_secs = len(full) / KOKORO_SAMPLE_RATE

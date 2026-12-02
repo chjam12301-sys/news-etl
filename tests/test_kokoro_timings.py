@@ -95,3 +95,32 @@ class TestDegenerateInputs:
         assert _kokoro_chunk_timings([], _frames([0, 1, 0]), VOCAB) == []
         assert _kokoro_chunk_timings([Tok("a", "a")], None, VOCAB) == []
         assert _kokoro_chunk_timings([Tok("a", "a")], _frames([1, 1]), VOCAB) == []
+
+
+class TestProportionalFallback:
+    """pred_dur 只覆盖音频一小段时的兜底。
+
+    线上实测过：某些 chunk 的 token 与 pred_dur 严重错位，分帧结果只到音频的
+    1/3，字幕播到三分之一就停住。宁可精度差一点，也不能让时间轴丢时间。
+    """
+
+    def test_all_tokens_unclaimed_falls_back_to_full_length(self):
+        # vocab 里一个音素都没有 → kept 全为 0 → 分帧为空
+        tokens = [Tok("あい", "zzz"), Tok("うえ", "zzz")]
+        out = _kokoro_chunk_timings(tokens, _frames([1, 2, 2, 1]), {}, audio_secs=30.0)
+        assert [t for t, _, _ in out] == ["あい", "うえ"]
+        assert out[-1][2] == pytest.approx(30.0)
+        assert out[0][1] == pytest.approx(0.0)
+
+    def test_partial_coverage_is_replaced_by_proportional(self):
+        # 只覆盖 3 帧（0.075s）而音频 20s，远低于七成
+        tokens = [Tok("あ", "a"), Tok("い", "a")]
+        out = _kokoro_chunk_timings(tokens, _frames([0] + [3] + [1]), VOCAB, audio_secs=20.0)
+        assert out[-1][2] == pytest.approx(20.0)
+
+    def test_good_coverage_is_left_alone(self):
+        # 覆盖到音频末端（35 帧 × 0.025 = 0.875s ≈ 音频 0.9s），保持 pred_dur 分帧
+        tokens = [Tok("あ", "a"), Tok("い", "a")]
+        frames = _frames([0] + [10, 20] + [5])
+        out = _kokoro_chunk_timings(tokens, frames, VOCAB, audio_secs=0.88)
+        assert out[1][2] == pytest.approx(35 * KOKORO_FRAME_SECONDS)
