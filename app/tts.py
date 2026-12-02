@@ -13,6 +13,7 @@ import logging
 import math
 import os
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -115,10 +116,102 @@ def _pick_voice(lang: str) -> str:
     return settings.tts_voice_ja if lang == "ja" else settings.tts_voice_en
 
 
+def _nfkc_same_len(text: str) -> str:
+    """NFKC 归一化，但只在**长度不变**时采用。
+
+    misaki 会把全角数字原样吐出来（正文 `11月` → `１１月`），不归一化就找不到；
+    而半角浊音（`ｶﾞ` → `ガ`）这类归一化会改变长度，字符下标就对不上了 —— 宁可不换。
+    """
+    norm = unicodedata.normalize("NFKC", text)
+    return norm if len(norm) == len(text) else text
+
+
+def _anchor_and_spread(
+    boundaries: list[dict[str, Any]], hay: str, dropped: list[str]
+) -> list[tuple[int, int, float, float]]:
+    """日语对齐：find 命中的当锚点，没命中的按字符比例铺进相邻锚点之间。
+
+    返回的 (cs, ce, t0, t1) 覆盖整段文本、char 区间单调不重叠、时间单调不减。
+    """
+    n = len(hay)
+    # 先给每条 boundary 定锚点（None = 没命中）
+    items: list[tuple[str, float, float] | None] = []
+    anchors: list[tuple[int, int, float, float] | None] = []
+    cursor = 0
+    for b in boundaries:
+        btext = (b.get("text") or "").strip()
+        if not btext:
+            continue
+        key = _nfkc_same_len(btext)
+        start = b.get("offset", 0) / TICKS_PER_SECOND
+        dur = b.get("duration", 0) / TICKS_PER_SECOND
+        items.append((key, start, start + max(dur, 0.04)))
+        idx = hay.find(key, cursor)
+        if idx == -1:
+            anchors.append(None)
+            if len(dropped) < 8:
+                dropped.append(btext)
+            continue
+        anchors.append((idx, idx + len(key), start, start + max(dur, 0.04)))
+        cursor = idx + len(key)
+
+    spans: list[tuple[int, int, float, float]] = []
+    i = 0
+    while i < len(anchors):
+        anchor = anchors[i]
+        if anchor is not None:
+            spans.append(anchor)
+            i += 1
+            continue
+        j = i
+        while j < len(anchors) and anchors[j] is None:
+            j += 1
+        prev = spans[-1] if spans else None
+        nxt = anchors[j] if j < len(anchors) else None
+        cs = prev[1] if prev else 0
+        ce = nxt[0] if nxt else n
+        t0 = prev[3] if prev else 0.0
+        # 尾部没有下一个锚点时，用最后一条 boundary 的结束时刻当上界 —— 它已经被
+        # 拉到音频末端，于是这段字会摊在整个剩余音频上，而不是全压在最后一个词上。
+        t1 = nxt[2] if nxt else items[j - 1][2]
+        keys = [items[k][0] for k in range(i, j) if items[k] is not None]
+        spans.extend(_spread_chars(keys, cs, ce, max(t0, 0.0), max(t1, t0)))
+        i = j
+    return spans
+
+
+def _spread_chars(
+    keys: list[str], cs: int, ce: int, t0: float, t1: float
+) -> list[tuple[int, int, float, float]]:
+    """把 keys 按字符数比例铺进 [cs, ce)，时间在 [t0, t1] 上线性插值。
+
+    没有字符空间（缺口已被相邻锚点占满）时返回空 —— 这些 boundary 的时间点确实
+    无处安放，忽略比错位更安全。
+    """
+    if ce <= cs or not keys:
+        return []
+    total = sum(max(len(k), 1) for k in keys) or 1
+    span = max(t1 - t0, 0.0)
+    out: list[tuple[int, int, float, float]] = []
+    acc_chars = 0
+    acc_secs = 0.0
+    for key in keys:
+        share = max(len(key), 1)
+        start_c = cs + acc_chars * (ce - cs) // total
+        acc_chars += share
+        end_c = cs + acc_chars * (ce - cs) // total if acc_chars < total else ce
+        s = t0 + acc_secs
+        acc_secs += span * share / total
+        e = t1 if acc_chars >= total else t0 + acc_secs
+        if end_c > start_c:
+            out.append((start_c, end_c, s, max(e, s + 0.02)))
+    return out
+
+
 def _map_boundaries_to_text(
-    boundaries: list[dict[str, Any]], spoken: str
+    boundaries: list[dict[str, Any]], spoken: str, *, sequential: bool = False
 ) -> list[tuple[str, float, float]]:
-    """把 edge-tts 的 boundary 序列对齐到我们自己送进去的文本。
+    """把 TTS 引擎的 boundary 序列对齐到我们自己送进去的文本。
 
     策略（按可靠性排序）：
       1. 对每个 boundary，在原文中做**精确子串定位**，消费掉对应字符区间；
@@ -130,26 +223,49 @@ def _map_boundaries_to_text(
 
     由此保证：char 区间单调递增、不重叠、并 100% 覆盖全文 —— 这三点是 App 端
     逐词高亮不跳字的前提。
+
+    `sequential=True`（日语专用）改的是第 2 步：日语的 `find` 失败不是零星个案，
+    而是**系统性**的 —— misaki 会把数字念成读音 token（正文 `34` → `三`/`十`/`四`、
+    `20日` → `二十日`），这些词在正文里根本不存在。全丢掉之后剩下的锚点很稀疏，
+    尾部一长串 boundary 连一个能匹配的都没有，时间点就全压在最后一条上：
+    article 113 ja_n5 的 55 条 boundary 只匹配上 11 条，15 秒音频的时间轴压到 6.7 秒。
+
+    日语的做法是**锚点 + 缺口铺开**：先按 find 定锚点；相邻两个锚点之间那串没命中的
+    boundary，按字符数比例铺进两者的字符缺口、时间在两条锚点之间线性插值；尾部那串
+    则一直铺到音频末端。这样时间点一个不丢、字符区间仍然单调不重叠，而且比「找不到
+    就按字符数硬吃」稳 —— 读音 token 的字符数和原文对不上（`16.5` 四个读音共 8 个
+    假名，原文只有 4 个字符），硬吃会一路漂移最后整段溢出。
+
+    匹配前两侧都做 NFKC：misaki 输出全角数字（正文 `11月` → `１１月`），不归一化
+    连字符数都对不上。
     """
+    hay = _nfkc_same_len(spoken)
+
     # 1) 精确子串定位
     spans: list[tuple[int, int, float, float]] = []  # (cs, ce, t_start, t_end)
-    cursor = 0
     dropped: list[str] = []
-    for b in boundaries:
-        btext = (b.get("text") or "").strip()
-        if not btext:
-            continue
-        idx = spoken.find(btext, cursor)
-        if idx == -1:
-            idx = spoken.find(btext)
-            if idx == -1 or idx < cursor:
+    if sequential:
+        spans = _anchor_and_spread(boundaries, hay, dropped)
+    else:
+        cursor = 0
+        for b in boundaries:
+            btext = (b.get("text") or "").strip()
+            if not btext:
+                continue
+            key = _nfkc_same_len(btext)
+            idx = hay.find(key, cursor)
+            if idx == -1:
+                idx = hay.find(key)
+                if idx == -1 or idx < cursor:
+                    idx = -1
+            if idx == -1:
                 if len(dropped) < 8:
                     dropped.append(btext)
                 continue
-        start = b.get("offset", 0) / TICKS_PER_SECOND
-        dur = b.get("duration", 0) / TICKS_PER_SECOND
-        spans.append((idx, idx + len(btext), start, start + max(dur, 0.04)))
-        cursor = idx + len(btext)
+            start = b.get("offset", 0) / TICKS_PER_SECOND
+            dur = b.get("duration", 0) / TICKS_PER_SECOND
+            spans.append((idx, idx + len(key), start, start + max(dur, 0.04)))
+            cursor = idx + len(key)
 
     if os.environ.get("TTS_DEBUG_CHUNKS"):
         # 排障用：文本匹配失败会让时间轴停在最后一个匹配上的词上（时间本身没错），
@@ -158,6 +274,13 @@ def _map_boundaries_to_text(
             f"[diag] map boundaries={len(boundaries)} spans={len(spans)} dropped={len(dropped)} "
             f"first_dropped={dropped} spoken={len(spoken)} "
             f"last_ce={spans[-1][1] if spans else -1} last_t={(spans[-1][3] if spans else 0.0):.2f}",
+            flush=True,
+        )
+        print(
+            "[diag] bound_tail="
+            + repr([((b.get("text") or "")[:10],
+                     round(b.get("offset", 0) / TICKS_PER_SECOND, 2)) for b in boundaries[-10:]])
+            + f" spoken_tail={hay[-24:]!r}",
             flush=True,
         )
 
@@ -711,7 +834,10 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
     if not boundaries:
         raise RuntimeError("Kokoro 未返回 token 时间戳（请确认 kokoro>=0.7 且 WLT 已启用）")
 
-    alignments = _map_boundaries_to_text(boundaries, spoken)
+    # 日语走顺序对齐：misaki 的数字读音 token 会让 find 大面积失败（55 条只匹配上
+    # 11 条），时间点被丢光后只能在稀疏点之间插值，字幕挤在音频前段。英语没有这个
+    # 问题，保持「定位不到就丢弃、不猜」的严格策略。
+    alignments = _map_boundaries_to_text(boundaries, spoken, sequential=(lang == "ja"))
     if not alignments:
         raise RuntimeError("Kokoro 时间戳无法对齐到文本")
 
