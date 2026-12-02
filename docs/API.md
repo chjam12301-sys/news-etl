@@ -8,6 +8,7 @@
 
 | 版本 | 日期 | 状态 | 摘要 |
 |---|---|---|---|
+| **v3.0.1** | 2026-12-02 | ✅ 可用 | 🔴 **修日语时间轴偏短（必读）**：旧版日语 `timeline` 只覆盖音频前段、`audio.duration` 跟着偏短（实测有篇声明 6.95s / 音频 15.02s），进度条提前走满、字幕越播越快；已重算全部日语音频，`duration` 改为音频真实时长 |
 | **v3.0** | 2026-12-02 | ✅ 可用 | 🔴 **日语词素与注音（必读）**：日语详情新增 `morphs[]`（词边界 / 词书形 / 汉字假名读音），正文可逐字注音、核心词按词书形匹配活用形 |
 | **v2.9** | 2026-10-14 | ✅ 可用 | 🔴 **可选音色（必读）**：英语等级新增 `audio.alternates[]`（4 个 Kokoro 发音人，含 url/duration/timeline），App 可整篇换音色播放 |
 | **v2.8** | 2026-10-14 | ✅ 可用 | 🔴 **换 TTS 引擎（必读）**：edge-tts → Kokoro OSS；`audio.voice` 取值改为 `af_heart`（英）/ `jf_alpha`（日），音频仍为 `.mp3`（48kbps mono），`timeline` 字段与语义不变 |
@@ -20,6 +21,59 @@
 | **v2.1** | 2026-10-07 | ✅ 可用 | CDN 链接从写死 SHA 改为运行时查询（修「详情无时间轴」） |
 
 > 字段只增不改，**v2.0 的客户端代码无需修改即可跑在 v2.2 上**。
+
+---
+
+## 📌 v3.0.1 · 日语时间轴偏短（数据修正，schema 不变）（🔴 必读）
+
+### 症状
+
+App 上日语详情页的播放器进度条只有几秒（例如 `0:00 / 0:06`），但音频明显还在播；
+逐词高亮越走越快、一句话没读完就跳到下一句。
+
+### 根因
+
+Kokoro 的时间戳来自推理时的 `pred_dur`（每帧 600 samples @24kHz）。kokoro 自带的
+`KPipeline.join_timestamps` 用 **token.phonemes 的原始字符数**推进帧下标，而
+`model.forward` 真正喂进模型的是 `filter(self.vocab.get, phonemes)` 之后的子集。
+日语 misaki 会给出 Kokoro 词表里没有的音素（声调、鼻化等），两边长度一对不上，
+它就 `if j >= len(pred_dur): break` —— 从那往后**所有 token 都拿不到时间戳**，
+被调用方按 `st is not None` 过滤掉。时间轴因此只覆盖音频的前一段，
+`audio.duration` 又取自 `timeline[-1].em`，于是两者一起偏短。
+
+实测（CDN payload 声明时长 vs 下载后 ffprobe）：
+
+| 版本 | 声明 | 实际 | 倍数 |
+|---|---|---|---|
+| article 113 / ja_n5 | 6.95s | 15.02s | 2.16× |
+| article 112 / ja_n1 | 9.88s | 48.94s | 4.96× |
+| article 114 / ja_n4 | 13.20s | 28.49s | 2.16× |
+
+8 个日语版本里 6 个对不上；英语因为音素全在词表内，未受影响。
+
+### 修复
+
+1. 换成自写的 `_kokoro_chunk_timings`：按**过滤后**的音素数推进帧，永不提前
+   `break`；帧不够时给零宽区间而不是丢弃 token；尾部残余帧（`<eos>`）并进最后
+   一条，保证时间轴末端精确落在音频总长上。
+2. `audio.duration` 改用**音频真实采样数**换算，不再从时间轴倒推。
+3. 新增护栏：时间轴明显短于音频直接 `raise`（`no-silent-tts` 的延伸），
+   宁可任务失败重试，也不把错位时间轴发出去。
+
+### 对 App 的影响
+
+- `timeline` 仍然 100% 覆盖全文、`cs`/`ce` 单调递增不重叠、`si` 不变，**schema 未变**。
+- `audio.duration` 现在是真实音频时长，会变大；`timeline[-1].em` 与之基本相等
+  （可能因尾部插值略大几毫秒，`duration` 取两者较大值，端侧 `lastWordEnd <=
+  duration` 的校验不会触发）。
+- `content_hash` 因 `tl`（时间轴指纹）与 `dur` 变化而全部更新，App 会自动重取详情。
+- 端侧**不需要改代码**。
+
+### 已重算范围
+
+`scripts/retime_audio.py --lang ja` 重跑全部日语版本（音频内容确定性一致，覆盖
+同一对象 key；变的是 timeline / boundaries / duration_ms），随后 `rehash` +
+`republish`。英语不动。
 
 ---
 

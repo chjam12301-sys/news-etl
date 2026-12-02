@@ -476,6 +476,75 @@ def _encode_mp3(pcm: bytes, sample_rate: int = 24000, bitrate: int = 48) -> byte
     return mp3
 
 
+# Kokoro 的 pred_dur 一帧 = 600 samples @ 24kHz = 0.025s（model.forward 里
+# repeat_interleave 用它把音素摊成帧）。时间戳换算成秒就靠这个常数。
+KOKORO_FRAME_SECONDS = 0.025
+KOKORO_SAMPLE_RATE = 24000
+
+
+def _kokoro_chunk_timings(
+    tokens: list[Any], pred_dur: Any, vocab: dict[str, Any]
+) -> list[tuple[str, float, float]]:
+    """给一个合成 chunk 里的每个 token 算出 (文本, 起始秒, 结束秒)。
+
+    ⚠️ 为什么不用 kokoro 自带的 `KPipeline.join_timestamps`：
+
+    它用 **token.phonemes 的原始字符数**推进 pred_dur 下标，而 `model.forward` 真正
+    喂进模型的是 `filter(self.vocab.get, phonemes)` 之后的音素子集。日语 misaki 会给
+    出 Kokoro 词表里没有的音素（声调、鼻化、促音变体等），两边长度一对不上，它就
+    `if j >= len(pred_dur): break` —— 从那里往后的 token 全部拿不到 start_ts/end_ts，
+    调用方按 `st is not None` 过滤，尾部整段消失。结果时间轴比音频短得多：
+    线上实测 8 个日语版本里有 6 个对不上，`ja_n5` 声明 6.95s 而音频实际 15.02s，
+    `ja_n1` 声明 9.88s 而音频 48.94s（App 上表现就是「进度条 6 秒」「字幕越播越快」）。
+
+    这里改为按**过滤后**的音素数推进，并且永不提前 break：
+      - 每个 token 消耗 `sum(ch in vocab for ch in phonemes)` 个帧；
+      - 帧数不够就截断到剩余帧，绝不丢弃 token；
+      - 走完后剩余帧（eos、没被任何 token 认领的音素）并进最后一条，
+        使时间轴末端精确落在音频总长上。
+    词与词之间不留空档（上一词的结束即下一词的开始），静音由下游按拍点使用。
+    """
+    if not tokens or pred_dur is None or len(pred_dur) < 3:
+        return []
+    try:
+        frames = [int(v) for v in pred_dur.tolist()]
+    except Exception:  # noqa: BLE001 —— 非 tensor 输入时按普通序列处理
+        frames = [int(v) for v in list(pred_dur)]
+
+    total = len(frames)
+    cursor = 1                       # frames[0] 是 <bos>
+    start = frames[0] * KOKORO_FRAME_SECONDS
+    out: list[tuple[str, float, float]] = []
+    for token in tokens:
+        text = (getattr(token, "text", "") or "").strip()
+        # 必须和 kokoro 送进模型的音素串同口径：en_tokenize 会拼上 whitespace，
+        # 空格本身也占一个音素位，漏算就会让 cursor 落后、帧堆到末尾。
+        phonemes = (getattr(token, "phonemes", "") or "") + (getattr(token, "whitespace", "") or "")
+        kept = sum(1 for ch in phonemes if ch in vocab)
+        if kept <= 0:
+            continue                  # 没有可发声音素的 token 不占帧
+        remaining = total - cursor
+        if remaining <= 0:
+            # 帧用完但仍有余下的 token：给零宽区间而不是丢弃。丢一条等于正文里
+            # 那一段没有时间轴，而零宽度至少让 _map_boundaries_to_text 能定位到文本、
+            # 由相邻时间点插值兜住。
+            if text:
+                out.append((text, start, start))
+            continue
+        kept = min(kept, remaining)
+        end = start + sum(frames[cursor: cursor + kept]) * KOKORO_FRAME_SECONDS
+        # 纯标点 token（misaki 会给空 text）照样消耗帧，只是不产出时间点，
+        # 保证后续词的起始时间不会前移。
+        if text:
+            out.append((text, start, end))
+        start = end
+        cursor += kept
+    if out and cursor < total:
+        # 尾部残余帧（<eos> 等）并进最后一条，让时间轴末端对齐音频总长
+        out[-1] = (out[-1][0], out[-1][1], start + sum(frames[cursor:]) * KOKORO_FRAME_SECONDS)
+    return out
+
+
 async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSResult:
     """Kokoro OSS 合成：返回 WAV 音频 + 词级 boundaries，复用下游 _map_boundaries_to_text。
 
@@ -491,7 +560,7 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
     pipeline = await asyncio.to_thread(_get_kokoro_pipeline, lang_code)
     spoken = normalize_for_tts(text)
 
-    def _run() -> tuple[bytes, list[dict[str, Any]]]:
+    def _run() -> tuple[bytes, list[dict[str, Any]], float]:
         import io
 
         import numpy as np
@@ -500,6 +569,9 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
         chunks_audio: list[np.ndarray] = []
         boundaries: list[dict[str, Any]] = []
         offset_sec = 0.0
+        # 日语自己按 pred_dur 分帧（见 _kokoro_chunk_timings）；英语目前没有错位报告，
+        # 继续用 kokoro 自带的 join_timestamps，避免无谓的行为变更。
+        vocab = getattr(getattr(pipeline, "model", None), "vocab", {}) or {}
         if lang == "ja":
             # 日文必须走 token API：misaki(pyopenjtalk) 分词 → kokoro 逐 token 合成。
             # 这样才有 result.tokens 且带 start_ts/end_ts；kokoro 0.7.x 的日文 __call__
@@ -513,36 +585,47 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
             toks = getattr(result, "tokens", None)
             if audio is None and isinstance(result, (tuple, list)):
                 audio = result[2] if len(result) > 2 else None
-            if audio is not None and len(audio):
-                chunks_audio.append(audio)
-                if toks:
-                    for t in toks:
-                        txt = getattr(t, "text", "") or ""
-                        st = getattr(t, "start_ts", None)
-                        et = getattr(t, "end_ts", None)
-                        if txt and st is not None and et is not None:
-                            boundaries.append(
-                                {
-                                    "offset": int((offset_sec + float(st)) * TICKS_PER_SECOND),
-                                    "duration": max(1, int((float(et) - float(st)) * TICKS_PER_SECOND)),
-                                    "text": txt,
-                                }
-                            )
-                offset_sec += len(audio) / 24000.0
+            if audio is None or not len(audio):
+                continue
+            chunks_audio.append(audio)
+            if lang == "ja" and toks:
+                for txt, st, et in _kokoro_chunk_timings(toks, getattr(result, "pred_dur", None), vocab):
+                    boundaries.append(
+                        {
+                            "offset": int((offset_sec + st) * TICKS_PER_SECOND),
+                            "duration": max(1, int((et - st) * TICKS_PER_SECOND)),
+                            "text": txt,
+                        }
+                    )
+            elif toks:
+                for t in toks:
+                    txt = getattr(t, "text", "") or ""
+                    st = getattr(t, "start_ts", None)
+                    et = getattr(t, "end_ts", None)
+                    if txt and st is not None and et is not None:
+                        boundaries.append(
+                            {
+                                "offset": int((offset_sec + float(st)) * TICKS_PER_SECOND),
+                                "duration": max(1, int((float(et) - float(st)) * TICKS_PER_SECOND)),
+                                "text": txt,
+                            }
+                        )
+            offset_sec += len(audio) / KOKORO_SAMPLE_RATE
         if not chunks_audio:
             raise RuntimeError("Kokoro 未返回音频（模型推理失败或文本为空）")
         full = np.concatenate(chunks_audio) if len(chunks_audio) > 1 else chunks_audio[0]
         full = np.asarray(full, dtype=np.float32)
+        audio_secs = len(full) / KOKORO_SAMPLE_RATE
         # 优先编 MP3（体积小、且与 App 一贯的 .mp3 一致）；ffmpeg 不可用则回退 WAV
         pcm = (np.clip(full, -1.0, 1.0) * 32767.0).astype(np.int16).tobytes()
         mp3 = _encode_mp3(pcm)
         if mp3:
-            return mp3, boundaries
+            return mp3, boundaries, audio_secs
         buf = io.BytesIO()
         sf.write(buf, full, 24000, format="WAV")
-        return buf.getvalue(), boundaries
+        return buf.getvalue(), boundaries, audio_secs
 
-    audio_bytes, boundaries = await asyncio.to_thread(_run)
+    audio_bytes, boundaries, audio_secs = await asyncio.to_thread(_run)
     if not audio_bytes:
         raise RuntimeError("Kokoro 返回空音频")
     if not boundaries:
@@ -553,9 +636,18 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
         raise RuntimeError("Kokoro 时间戳无法对齐到文本")
     timings = _build_char_index(spoken, alignments)
     duration = timings[-1].end if timings else 0.0
+    # no-silent-tts 的延伸：时间轴**短于**音频等于坏数据（App 上表现为进度条提前
+    # 走满、字幕越播越快），宁可让这条任务失败重试，也不要把错位的时间轴发出去。
+    # 反方向（尾部插值让最后一条略长于音频）是正常的收尾，不该拦 —— 端侧对
+    # `timeline 末端 > audio.duration` 是硬校验，超一点整篇就会「暂时无法加载」，
+    # 所以 duration 取两者较大值。
+    if audio_secs > 0.5 and duration < audio_secs - max(0.35, audio_secs * 0.05):
+        raise RuntimeError(
+            f"Kokoro 时间轴短于音频：timeline {duration:.2f}s / audio {audio_secs:.2f}s"
+        )
     return TTSResult(
         audio_bytes=audio_bytes,
-        duration=round(duration, 3),
+        duration=round(max(duration, audio_secs), 3),
         timings=timings,
         engine="kokoro",
         voice=voice,

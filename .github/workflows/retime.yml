@@ -1,0 +1,104 @@
+name: 重算词级时间轴
+
+# 什么时候需要
+# ----------
+# TTS 侧的**时间轴算法**变了，存量音频的 timeline / duration_ms 还是旧算法的产物。
+# 2026-12-02 就是这种情况：kokoro 的 join_timestamps 在音素与 pred_dur 错位时
+# 直接 break，尾部 token 全部拿不到时间戳，时间轴比音频短一大截（线上 8 个日语
+# 版本里 6 个对不上，`ja_n5` 声明 6.95s / 实际 15.02s，App 上进度条只有 6 秒）。
+#
+# 时间戳来自推理时的 pred_dur，无法从已上传的 mp3 反推，必须重跑一次合成。
+# 所以这里装的是 requirements-kokoro（含 torch + 模型），不是轻量依赖。
+#
+# 与 rehash 的关系：本流程改的是音频资产与时间轴，content_hash 只有在 rehash
+# 之后才会变；两步都要跑，App 才会重新拉详情。
+on:
+  workflow_dispatch:
+    inputs:
+      lang:
+        description: '语言：ja / en / all'
+        required: false
+        default: 'ja'
+      limit:
+        description: '最多处理多少个版本（0=全部，先小批量验证）'
+        required: false
+        default: '0'
+
+concurrency:
+  group: daily-news
+  cancel-in-progress: false
+
+jobs:
+  retime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: 安装依赖（含 Kokoro 推理栈）
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-kokoro.txt
+
+      - name: 重算时间轴
+        env:
+          STORAGE_BACKEND: github
+          GITHUB_CONTENT_REPO: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.event.repository.default_branch }}
+          GITHUB_KEEP_DAYS: "14"
+          PUBLIC_BASE_URL: https://cdn.jsdelivr.net/gh/${{ github.repository }}@main/content
+
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TTS_ENGINE: kokoro
+        run: |
+          python scripts/retime_audio.py --lang "${{ inputs.lang }}" --limit "${{ inputs.limit }}"
+
+      - name: 重算 content_hash 并重新导出
+        env:
+          STORAGE_BACKEND: github
+          GITHUB_CONTENT_REPO: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.event.repository.default_branch }}
+          GITHUB_KEEP_DAYS: "14"
+          PUBLIC_BASE_URL: https://cdn.jsdelivr.net/gh/${{ github.repository }}@main/content
+
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python scripts/rehash.py
+
+      - name: 发布指针
+        env:
+          STORAGE_BACKEND: github
+          GITHUB_CONTENT_REPO: ${{ github.repository }}
+          GITHUB_BRANCH: ${{ github.event.repository.default_branch }}
+          GITHUB_KEEP_DAYS: "14"
+          PUBLIC_BASE_URL: https://cdn.jsdelivr.net/gh/${{ github.repository }}@main/content
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python scripts/republish.py
