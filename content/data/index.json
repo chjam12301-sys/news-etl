@@ -1,1 +1,818 @@
-{"service": "每日英语听力 · 内容后台", "generated_at": "2026-12-02T12:38:03.272756+00:00", "latest": {"date": "2026-12-01", "versions": {"en": [{"content_hash": "13543e53c7e472f4", "version_id": 1091, "article_id": 114, "level_code": "en_a1", "lang": "en", "level": 1, "level_label": "A1 入门", "title": "Jietu launches Tourer EV electric car in China from 89,900 yuan", "title_zh": "捷途旅行者EV电动车在中国上市，起售价89,900元", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 85, "reading_minutes": 0.4, "lead": "Jietu showed its first electric car in Beijing on November 24. The car is called the Tourer EV. It is a small boxy car for city driving and camping.", "lead_zh": "11月24日，捷途在北京展示了其首款电动汽车。这款车名为旅行者EV，是一款适合城市驾驶和露营的方盒子小型车。", "preview": "The Tourer EV starts at 89,900 yuan. Jietu cut prices by up to 20,000 yuan from earlier plans. Buyers can pick five versions.", "preview_zh": "旅行者EV起售价为89,900元。捷途将此前计划的价格下调了最高20,000元。购车者可选择五个版本。", "has_audio": true, "audio": {"id": 1078, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1.mp3", "duration": 31.625, "size_bytes": 190656, "engine": "kokoro", "voice": "af_heart", "word_count": 99, "has_timeline": true, "alternates": [{"voice": "af_bella", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_af_bella.mp3", "duration": 31.775, "size_bytes": 191664, "engine": "kokoro", "word_count": 99, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_af_bella.json"}, {"voice": "am_michael", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_am_michael.mp3", "duration": 35.15, "size_bytes": 211824, "engine": "kokoro", "word_count": 99, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_am_michael.json"}, {"voice": "bf_emma", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_bf_emma.mp3", "duration": 30.7, "size_bytes": 185184, "engine": "kokoro", "word_count": 99, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_bf_emma.json"}, {"voice": "bm_george", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_bm_george.mp3", "duration": 32.174, "size_bytes": 193968, "engine": "kokoro", "word_count": 99, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_bm_george.json"}]}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1091.json"}, {"content_hash": "995d05e81e76e64f", "version_id": 1092, "article_id": 114, "level_code": "en_a2", "lang": "en", "level": 2, "level_label": "A2 初级", "title": "Jetour launches its first electric car, the Traveler EV, from 89,900 yuan", "title_zh": "捷途推出首款电动车旅行者EV，起售价89,900元", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 102, "reading_minutes": 0.5, "lead": "Jetour showed its first electric car in Beijing on November 24. The Traveler EV is a small, boxy car for city driving and camping. It starts at 89,900 yuan.", "lead_zh": "11月24日，捷途在北京展示了其首款电动车。旅行者EV是一款方盒子造型的小型车，适合城市驾驶和露营。起售价为89,900元。", "preview": "The car has a 15.6-inch screen and a smart voice system. It can drive itself on highways and in cities, and it can park alone. Inside, the s", "preview_zh": "该车配备15.6英寸屏幕和智能语音系统。它能在高速公路和城市道路上自动驾驶，也能自动泊车。车内座椅柔软，可加热、通风并带有按摩功能。", "has_audio": true, "audio": {"id": 1079, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2.mp3", "duration": 39.35, "size_bytes": 237024, "engine": "kokoro", "voice": "af_heart", "word_count": 119, "has_timeline": true, "alternates": [{"voice": "af_bella", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_af_bella.mp3", "duration": 40.975, "size_bytes": 246816, "engine": "kokoro", "word_count": 119, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_af_bella.json"}, {"voice": "am_michael", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_am_michael.mp3", "duration": 43.525, "size_bytes": 262080, "engine": "kokoro", "word_count": 119, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_am_michael.json"}, {"voice": "bf_emma", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_bf_emma.mp3", "duration": 37.75, "size_bytes": 227520, "engine": "kokoro", "word_count": 119, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_bf_emma.json"}, {"voice": "bm_george", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_bm_george.mp3", "duration": 40.425, "size_bytes": 243504, "engine": "kokoro", "word_count": 119, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_bm_george.json"}]}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1092.json"}, {"content_hash": "914f0432ce2565d4", "version_id": 1093, "article_id": 114, "level_code": "en_b1", "lang": "en", "level": 3, "level_label": "B1 中级", "title": "Jetour launches its first EV, the Traveler EV, from 89,900 yuan", "title_zh": "捷途首款纯电车旅行者EV上市，售价8.99万元起", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 197, "reading_minutes": 1.0, "lead": "Jetour has entered the electric car market with its first pure electric model. The Traveler EV is a small boxy SUV that the brand says works for city driving, camping and rough roads. It went on sale in Beijing on November 24.", "lead_zh": "捷途正式进入电动车市场，推出其首款纯电车型。旅行者EV是一款方盒子造型的小型SUV，品牌称其适合城市驾驶、露营和崎岖路面。该车于11月24日在北京上市。", "preview": "The Traveler EV was designed by a team from China, Korea, the US, France and Italy. It has a tall, boxy shape with a wide body and large hea", "preview_zh": "旅行者EV由中国、韩国、美国、法国和意大利的团队共同设计。它拥有高挑的方盒子造型、宽大的车身和大型前灯。车内2,735毫米的轴距带来充足空间，座椅放倒后可变成一张2.5米长的床。此外还有一个150升的前备箱。", "has_audio": true, "audio": {"id": 1074, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1.mp3", "duration": 80.6, "size_bytes": 484560, "engine": "kokoro", "voice": "af_heart", "word_count": 233, "has_timeline": true, "alternates": [{"voice": "af_bella", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_af_bella.mp3", "duration": 81.75, "size_bytes": 491472, "engine": "kokoro", "word_count": 233, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_af_bella.json"}, {"voice": "am_michael", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_am_michael.mp3", "duration": 88.25, "size_bytes": 530496, "engine": "kokoro", "word_count": 233, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_am_michael.json"}, {"voice": "bf_emma", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_bf_emma.mp3", "duration": 76.1, "size_bytes": 457488, "engine": "kokoro", "word_count": 233, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_bf_emma.json"}, {"voice": "bm_george", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_bm_george.mp3", "duration": 80.775, "size_bytes": 485568, "engine": "kokoro", "word_count": 233, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_bm_george.json"}]}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1093.json"}, {"content_hash": "06af38c3ee08dcd7", "version_id": 1094, "article_id": 114, "level_code": "en_b2", "lang": "en", "level": 4, "level_label": "B2 中高级", "title": "Jetour launches its first EV, the Traveler EV, from 89,900 yuan", "title_zh": "捷途首款纯电车型旅行者EV上市，起售价89,900元", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 238, "reading_minutes": 1.2, "lead": "Jetour has entered the electric car market with a boxy new model aimed at both city drivers and campers. The Traveler EV went on sale in Beijing on November 24, and orders passed 10,000 within 20 hours.", "lead_zh": "捷途以一款方盒子造型的新车型进入电动汽车市场，瞄准城市驾驶者和露营爱好者。旅行者EV于11月24日在北京上市，20小时内订单突破10,000台。", "preview": "The Traveler EV is Jetour's first fully electric vehicle. The brand describes it as a \"versatile global box\" that combines stylish commuting", "preview_zh": "旅行者EV是捷途首款纯电动车型。该品牌将其称为“全能全球方盒”，兼具时尚通勤、露营出行与越野性能。来自中国、韩国、美国、法国和意大利的设计师共同打造了外观，保留了受欢迎的方盒子造型。它拥有2,735毫米轴距、31处储物空间、150升前备箱，以及可放平形成2.5米大床的座椅。", "has_audio": true, "audio": {"id": 1075, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2.mp3", "duration": 108.4, "size_bytes": 651312, "engine": "kokoro", "voice": "af_heart", "word_count": 280, "has_timeline": true, "alternates": [{"voice": "af_bella", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_af_bella.mp3", "duration": 110.35, "size_bytes": 663120, "engine": "kokoro", "word_count": 280, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_af_bella.json"}, {"voice": "am_michael", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_am_michael.mp3", "duration": 118.375, "size_bytes": 711216, "engine": "kokoro", "word_count": 280, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_am_michael.json"}, {"voice": "bf_emma", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_bf_emma.mp3", "duration": 103.375, "size_bytes": 621216, "engine": "kokoro", "word_count": 280, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_bf_emma.json"}, {"voice": "bm_george", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_bm_george.mp3", "duration": 108.9, "size_bytes": 654336, "engine": "kokoro", "word_count": 280, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_bm_george.json"}]}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1094.json"}, {"content_hash": "9ea91b7675af91cc", "version_id": 1095, "article_id": 114, "level_code": "en_c1", "lang": "en", "level": 5, "level_label": "C1 高级", "title": "Jetour launches first EV, the Traveler, from 89,900 yuan", "title_zh": "捷途首款纯电车旅行者上市，售价89,900元起", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 241, "reading_minutes": 1.2, "lead": "Jetour has entered the electric vehicle market with its first pure-electric model, the Traveler EV, unveiled in Beijing on November 24. Priced from 89,900 yuan, the boxy crossover is being pitched as a versatile all-rounder for commuting, camping and rougher terrain alike.", "lead_zh": "捷途正式进军电动汽车市场，其首款纯电车型旅行者EV于11月24日在北京亮相。这款方正造型的跨界车售价89,900元起，定位为兼顾通勤、露营与轻度越野的多用途全能车型。", "preview": "The Traveler EV adopts what Jetour calls a \"global multi-faceted new box\" formula, blending styling, practicality and performance. A design ", "preview_zh": "旅行者EV采用捷途所称的\"全球多面新盒子\"设计理念，融合造型、实用性与性能。由来自中国、韩国、美国、法国和意大利的设计团队打造其方正轮廓，车身宽高比为1.1，轴距与车长比为0.61。2,735毫米轴距、31处储物空间、150升前备厢以及放倒座椅后形成的2.5米纯平空间，共同支撑其", "has_audio": true, "audio": {"id": 1080, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1.mp3", "duration": 126.925, "size_bytes": 762480, "engine": "kokoro", "voice": "af_heart", "word_count": 301, "has_timeline": true, "alternates": [{"voice": "af_bella", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_af_bella.mp3", "duration": 130.275, "size_bytes": 782640, "engine": "kokoro", "word_count": 301, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_af_bella.json"}, {"voice": "am_michael", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_am_michael.mp3", "duration": 138.975, "size_bytes": 834768, "engine": "kokoro", "word_count": 301, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_am_michael.json"}, {"voice": "bf_emma", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_bf_emma.mp3", "duration": 119.325, "size_bytes": 716976, "engine": "kokoro", "word_count": 301, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_bf_emma.json"}, {"voice": "bm_george", "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_bm_george.mp3", "duration": 128.475, "size_bytes": 771840, "engine": "kokoro", "word_count": 301, "has_timeline": true, "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_bm_george.json"}]}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1095.json"}], "ja": [{"content_hash": "24ed0c63c67efe6c", "version_id": 1096, "article_id": 114, "level_code": "ja_n5", "lang": "ja", "level": 1, "level_label": "N5 初級", "title": "捷途の電気自動車「環遊者 EV」が発売、8.99万元から", "title_zh": "捷途电动汽车“环游者 EV”上市，8.99万元起", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 69, "reading_minutes": 0.2, "lead": "中国の車の会社・捷途が新しい電気自動車を出しました。名前は「環遊者 EV」です。", "lead_zh": "中国汽车公司捷途推出了一款新的电动汽车。名字叫“环游者 EV”。", "preview": "11月24日、北京で発表会がありました。", "preview_zh": "11月24日，在北京举行了发布会。", "has_audio": true, "audio": {"id": 1081, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n5.mp3", "duration": 16.725, "size_bytes": 99792, "engine": "kokoro", "voice": "jf_alpha", "word_count": 36, "has_timeline": true}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1096.json"}, {"content_hash": "4d396b1abea279d1", "version_id": 1097, "article_id": 114, "level_code": "ja_n4", "lang": "ja", "level": 2, "level_label": "N4 初級", "title": "捷途の電気自動車「環遊者EV」が発売、8.99万元から", "title_zh": "捷途电动汽车“环游者EV”上市，8.99万元起", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 123, "reading_minutes": 0.4, "lead": "中国の車メーカー捷途が、初めての電気自動車を売り出しました。価格は8.99万元からです。", "lead_zh": "中国汽车厂商捷途推出了首款电动汽车。价格8.99万元起。", "preview": "11月24日、捷途は北京で発表会を開きました。新しい車の名前は「環遊者EV」です。", "preview_zh": "11月24日，捷途在北京举行了发布会。新车名为“环游者EV”。", "has_audio": true, "audio": {"id": 1082, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n4.mp3", "duration": 28.575, "size_bytes": 170928, "engine": "kokoro", "voice": "jf_alpha", "word_count": 60, "has_timeline": true}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1097.json"}, {"content_hash": "7211327714c915bd", "version_id": 1098, "article_id": 114, "level_code": "ja_n3", "lang": "ja", "level": 3, "level_label": "N3 中級", "title": "捷途、初のEV「環遊者EV」を発売　8.99万元から", "title_zh": "捷途首款纯电车型“环游者EV”上市，8.99万元起", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 181, "reading_minutes": 0.6, "lead": "中国の自動車ブランド捷途が初めての電気自動車を発表しました。通勤にもアウトドアにも使える一台で、価格は8.99万元からです。", "lead_zh": "中国汽车品牌捷途发布了旗下首款纯电动汽车。这是一款既能通勤又能满足户外需求的车型，售价8.99万元起。", "preview": "11月24日、捷途は北京で発表会を開き、環遊者EVを正式に発売しました。都会の通勤、キャンプ、走りの楽しさを一つにまとめた車だと説明しています。", "preview_zh": "11月24日，捷途在北京举行发布会，正式推出环游者EV。官方称这是一款集城市通勤、露营和驾驶乐趣于一体的车型。", "has_audio": true, "audio": {"id": 1083, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n3.mp3", "duration": 36.125, "size_bytes": 217152, "engine": "kokoro", "voice": "jf_alpha", "word_count": 74, "has_timeline": true}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1098.json"}, {"content_hash": "1ce764d2576f7f1f", "version_id": 1099, "article_id": 114, "level_code": "ja_n2", "lang": "ja", "level": 4, "level_label": "N2 中高級", "title": "Jetour、初のEV「環遊者EV」を発売　8.99万元から", "title_zh": "Jetour首款纯电车型“环游者EV”上市，8.99万元起", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 231, "reading_minutes": 0.8, "lead": "Jetourは11月24日、北京で発表会を開き、ブランド初の純電気自動車「環遊者EV」を発売した。都内通勤からキャンプ、悪路走行まで幅広く対応する「多面ボックス」として位置づけている。", "lead_zh": "Jetour于11月24日在北京举行发布会，推出品牌首款纯电动汽车“环游者EV”。该车定位为可广泛满足市内通勤、露营及烂路行驶需求的“多面盒子”。", "preview": "車両は中国、韓国、米国、フランス、イタリアなどのデザイナーが参加して設計され、全長2735ミリのホイールベースと31カ所の収納、150リットルのフロントトランクを備える。後席を倒せば長さ2.5メートルの就寝スペースになる。", "preview_zh": "该车由中国、韩国、美国、法国、意大利等国的设计师参与设计，拥有2735毫米的轴距、31处储物空间和150升的前备厢。放倒后排座椅后可形成长2.5米的睡眠空间。", "has_audio": true, "audio": {"id": 1076, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n2.mp3", "duration": 47.225, "size_bytes": 296928, "engine": "kokoro", "voice": "jf_alpha", "word_count": 99, "has_timeline": true}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1099.json"}, {"content_hash": "904ec68db63632bb", "version_id": 1100, "article_id": 114, "level_code": "ja_n1", "lang": "ja", "level": 5, "level_label": "N1 上級", "title": "捷途、初のEV「環遊者」を発売　8.99万元から", "title_zh": "捷途首款纯电动车“环游者”上市，8.99万元起", "has_translation": true, "topic": "lifestyle", "source": "toodaylab", "source_url": "https://www.toodaylab.com/84305", "image": {"type": "photo", "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max", "provider": "unsplash", "credit": "Photo by Mehmet Talha Onuk on Unsplash", "author": "Mehmet Talha Onuk", "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral", "source": "Unsplash", "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral", "fallback": {"type": "gradient", "from": "hsl(25, 42%, 62%)", "to": "hsl(63, 46%, 48%)", "label": "LIFESTYLE", "seed": "ec59894769ea"}}, "published_date": "2026-12-01", "word_count": 156, "reading_minutes": 0.5, "lead": "捷途は11月24日、北京で初の純電気自動車「環遊者EV」を発表した。価格は8.99万元からで、発売後20時間で予約が1万台を突破した。", "lead_zh": "捷途于11月24日在北京发布了首款纯电动汽车“环游者EV”。起售价为8.99万元，上市20小时预订量突破1万台。", "preview": "環遊者EVは「全球多面新方盒」を掲げ、通勤・キャンプ・走行性能の三つを両立させた。車内は快適装備を充実させ、15.6インチの中央画面を備える。", "preview_zh": "环游者EV以“全球多面新方盒”为口号，兼顾通勤、露营和行驶性能三方面。车内舒适配置丰富，配备15.6英寸中控屏。", "has_audio": true, "audio": {"id": 1077, "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n1.mp3", "duration": 34.5, "size_bytes": 206496, "engine": "kokoro", "voice": "jf_alpha", "word_count": 76, "has_timeline": true}, "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/versions/1100.json"}]}}, "dates": ["2026-12-01", "2026-11-30", "2026-11-29", "2026-11-28", "2026-11-27", "2026-11-26", "2026-11-25", "2026-11-24", "2026-11-23", "2026-11-22", "2026-11-21", "2026-11-20", "2026-11-19", "2026-11-18"], "base_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content", "index_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@937d2c97/content/data/index.json", "version": {"published_at": "2026-12-02T12:38:03.272756+00:00", "content_hash": "d07a549507b8", "tip": "本文件即最新版；若published_at 明显早于当前时间，说明命中了 CDN 旧缓存"}, "levels": [{"code": "en_a1", "label": "A1 入门", "lang": "en", "level": 1}, {"code": "en_a2", "label": "A2 初级", "lang": "en", "level": 2}, {"code": "en_b1", "label": "B1 中级", "lang": "en", "level": 3}, {"code": "en_b2", "label": "B2 中高级", "lang": "en", "level": 4}, {"code": "en_c1", "label": "C1 高级", "lang": "en", "level": 5}, {"code": "ja_n5", "label": "N5 初級", "lang": "ja", "level": 1}, {"code": "ja_n4", "label": "N4 初級", "lang": "ja", "level": 2}, {"code": "ja_n3", "label": "N3 中級", "lang": "ja", "level": 3}, {"code": "ja_n2", "label": "N2 中高級", "lang": "ja", "level": 4}, {"code": "ja_n1", "label": "N1 上級", "lang": "ja", "level": 5}]}
+{
+ "service": "每日英语听力 · 内容后台",
+ "generated_at": "2026-12-02T12:51:03.111310+00:00",
+ "latest": {
+  "date": "2026-12-01",
+  "versions": {
+   "en": [
+    {
+     "content_hash": "13543e53c7e472f4",
+     "version_id": 1091,
+     "article_id": 114,
+     "level_code": "en_a1",
+     "lang": "en",
+     "level": 1,
+     "level_label": "A1 入门",
+     "title": "Jietu launches Tourer EV electric car in China from 89,900 yuan",
+     "title_zh": "捷途旅行者EV电动车在中国上市，起售价89,900元",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 85,
+     "reading_minutes": 0.4,
+     "lead": "Jietu showed its first electric car in Beijing on November 24. The car is called the Tourer EV. It is a small boxy car for city driving and camping.",
+     "lead_zh": "11月24日，捷途在北京展示了其首款电动汽车。这款车名为旅行者EV，是一款适合城市驾驶和露营的方盒子小型车。",
+     "preview": "The Tourer EV starts at 89,900 yuan. Jietu cut prices by up to 20,000 yuan from earlier plans. Buyers can pick five versions.",
+     "preview_zh": "旅行者EV起售价为89,900元。捷途将此前计划的价格下调了最高20,000元。购车者可选择五个版本。",
+     "has_audio": true,
+     "audio": {
+      "id": 1078,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1.mp3",
+      "duration": 31.625,
+      "size_bytes": 190656,
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "word_count": 99,
+      "has_timeline": true,
+      "alternates": [
+       {
+        "voice": "af_bella",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_af_bella.mp3",
+        "duration": 31.775,
+        "size_bytes": 191664,
+        "engine": "kokoro",
+        "word_count": 99,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_af_bella.json"
+       },
+       {
+        "voice": "am_michael",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_am_michael.mp3",
+        "duration": 35.15,
+        "size_bytes": 211824,
+        "engine": "kokoro",
+        "word_count": 99,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_am_michael.json"
+       },
+       {
+        "voice": "bf_emma",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_bf_emma.mp3",
+        "duration": 30.7,
+        "size_bytes": 185184,
+        "engine": "kokoro",
+        "word_count": 99,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_bf_emma.json"
+       },
+       {
+        "voice": "bm_george",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a1_bm_george.mp3",
+        "duration": 32.174,
+        "size_bytes": 193968,
+        "engine": "kokoro",
+        "word_count": 99,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a1_bm_george.json"
+       }
+      ]
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1091.json"
+    },
+    {
+     "content_hash": "995d05e81e76e64f",
+     "version_id": 1092,
+     "article_id": 114,
+     "level_code": "en_a2",
+     "lang": "en",
+     "level": 2,
+     "level_label": "A2 初级",
+     "title": "Jetour launches its first electric car, the Traveler EV, from 89,900 yuan",
+     "title_zh": "捷途推出首款电动车旅行者EV，起售价89,900元",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 102,
+     "reading_minutes": 0.5,
+     "lead": "Jetour showed its first electric car in Beijing on November 24. The Traveler EV is a small, boxy car for city driving and camping. It starts at 89,900 yuan.",
+     "lead_zh": "11月24日，捷途在北京展示了其首款电动车。旅行者EV是一款方盒子造型的小型车，适合城市驾驶和露营。起售价为89,900元。",
+     "preview": "The car has a 15.6-inch screen and a smart voice system. It can drive itself on highways and in cities, and it can park alone. Inside, the s",
+     "preview_zh": "该车配备15.6英寸屏幕和智能语音系统。它能在高速公路和城市道路上自动驾驶，也能自动泊车。车内座椅柔软，可加热、通风并带有按摩功能。",
+     "has_audio": true,
+     "audio": {
+      "id": 1079,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2.mp3",
+      "duration": 39.35,
+      "size_bytes": 237024,
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "word_count": 119,
+      "has_timeline": true,
+      "alternates": [
+       {
+        "voice": "af_bella",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_af_bella.mp3",
+        "duration": 40.975,
+        "size_bytes": 246816,
+        "engine": "kokoro",
+        "word_count": 119,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_af_bella.json"
+       },
+       {
+        "voice": "am_michael",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_am_michael.mp3",
+        "duration": 43.525,
+        "size_bytes": 262080,
+        "engine": "kokoro",
+        "word_count": 119,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_am_michael.json"
+       },
+       {
+        "voice": "bf_emma",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_bf_emma.mp3",
+        "duration": 37.75,
+        "size_bytes": 227520,
+        "engine": "kokoro",
+        "word_count": 119,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_bf_emma.json"
+       },
+       {
+        "voice": "bm_george",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_a2_bm_george.mp3",
+        "duration": 40.425,
+        "size_bytes": 243504,
+        "engine": "kokoro",
+        "word_count": 119,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_a2_bm_george.json"
+       }
+      ]
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1092.json"
+    },
+    {
+     "content_hash": "914f0432ce2565d4",
+     "version_id": 1093,
+     "article_id": 114,
+     "level_code": "en_b1",
+     "lang": "en",
+     "level": 3,
+     "level_label": "B1 中级",
+     "title": "Jetour launches its first EV, the Traveler EV, from 89,900 yuan",
+     "title_zh": "捷途首款纯电车旅行者EV上市，售价8.99万元起",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 197,
+     "reading_minutes": 1.0,
+     "lead": "Jetour has entered the electric car market with its first pure electric model. The Traveler EV is a small boxy SUV that the brand says works for city driving, camping and rough roads. It went on sale in Beijing on November 24.",
+     "lead_zh": "捷途正式进入电动车市场，推出其首款纯电车型。旅行者EV是一款方盒子造型的小型SUV，品牌称其适合城市驾驶、露营和崎岖路面。该车于11月24日在北京上市。",
+     "preview": "The Traveler EV was designed by a team from China, Korea, the US, France and Italy. It has a tall, boxy shape with a wide body and large hea",
+     "preview_zh": "旅行者EV由中国、韩国、美国、法国和意大利的团队共同设计。它拥有高挑的方盒子造型、宽大的车身和大型前灯。车内2,735毫米的轴距带来充足空间，座椅放倒后可变成一张2.5米长的床。此外还有一个150升的前备箱。",
+     "has_audio": true,
+     "audio": {
+      "id": 1074,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1.mp3",
+      "duration": 80.6,
+      "size_bytes": 484560,
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "word_count": 233,
+      "has_timeline": true,
+      "alternates": [
+       {
+        "voice": "af_bella",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_af_bella.mp3",
+        "duration": 81.75,
+        "size_bytes": 491472,
+        "engine": "kokoro",
+        "word_count": 233,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_af_bella.json"
+       },
+       {
+        "voice": "am_michael",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_am_michael.mp3",
+        "duration": 88.25,
+        "size_bytes": 530496,
+        "engine": "kokoro",
+        "word_count": 233,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_am_michael.json"
+       },
+       {
+        "voice": "bf_emma",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_bf_emma.mp3",
+        "duration": 76.1,
+        "size_bytes": 457488,
+        "engine": "kokoro",
+        "word_count": 233,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_bf_emma.json"
+       },
+       {
+        "voice": "bm_george",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b1_bm_george.mp3",
+        "duration": 80.775,
+        "size_bytes": 485568,
+        "engine": "kokoro",
+        "word_count": 233,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b1_bm_george.json"
+       }
+      ]
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1093.json"
+    },
+    {
+     "content_hash": "06af38c3ee08dcd7",
+     "version_id": 1094,
+     "article_id": 114,
+     "level_code": "en_b2",
+     "lang": "en",
+     "level": 4,
+     "level_label": "B2 中高级",
+     "title": "Jetour launches its first EV, the Traveler EV, from 89,900 yuan",
+     "title_zh": "捷途首款纯电车型旅行者EV上市，起售价89,900元",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 238,
+     "reading_minutes": 1.2,
+     "lead": "Jetour has entered the electric car market with a boxy new model aimed at both city drivers and campers. The Traveler EV went on sale in Beijing on November 24, and orders passed 10,000 within 20 hours.",
+     "lead_zh": "捷途以一款方盒子造型的新车型进入电动汽车市场，瞄准城市驾驶者和露营爱好者。旅行者EV于11月24日在北京上市，20小时内订单突破10,000台。",
+     "preview": "The Traveler EV is Jetour's first fully electric vehicle. The brand describes it as a \"versatile global box\" that combines stylish commuting",
+     "preview_zh": "旅行者EV是捷途首款纯电动车型。该品牌将其称为“全能全球方盒”，兼具时尚通勤、露营出行与越野性能。来自中国、韩国、美国、法国和意大利的设计师共同打造了外观，保留了受欢迎的方盒子造型。它拥有2,735毫米轴距、31处储物空间、150升前备箱，以及可放平形成2.5米大床的座椅。",
+     "has_audio": true,
+     "audio": {
+      "id": 1075,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2.mp3",
+      "duration": 108.4,
+      "size_bytes": 651312,
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "word_count": 280,
+      "has_timeline": true,
+      "alternates": [
+       {
+        "voice": "af_bella",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_af_bella.mp3",
+        "duration": 110.35,
+        "size_bytes": 663120,
+        "engine": "kokoro",
+        "word_count": 280,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_af_bella.json"
+       },
+       {
+        "voice": "am_michael",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_am_michael.mp3",
+        "duration": 118.375,
+        "size_bytes": 711216,
+        "engine": "kokoro",
+        "word_count": 280,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_am_michael.json"
+       },
+       {
+        "voice": "bf_emma",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_bf_emma.mp3",
+        "duration": 103.375,
+        "size_bytes": 621216,
+        "engine": "kokoro",
+        "word_count": 280,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_bf_emma.json"
+       },
+       {
+        "voice": "bm_george",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_b2_bm_george.mp3",
+        "duration": 108.9,
+        "size_bytes": 654336,
+        "engine": "kokoro",
+        "word_count": 280,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_b2_bm_george.json"
+       }
+      ]
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1094.json"
+    },
+    {
+     "content_hash": "9ea91b7675af91cc",
+     "version_id": 1095,
+     "article_id": 114,
+     "level_code": "en_c1",
+     "lang": "en",
+     "level": 5,
+     "level_label": "C1 高级",
+     "title": "Jetour launches first EV, the Traveler, from 89,900 yuan",
+     "title_zh": "捷途首款纯电车旅行者上市，售价89,900元起",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 241,
+     "reading_minutes": 1.2,
+     "lead": "Jetour has entered the electric vehicle market with its first pure-electric model, the Traveler EV, unveiled in Beijing on November 24. Priced from 89,900 yuan, the boxy crossover is being pitched as a versatile all-rounder for commuting, camping and rougher terrain alike.",
+     "lead_zh": "捷途正式进军电动汽车市场，其首款纯电车型旅行者EV于11月24日在北京亮相。这款方正造型的跨界车售价89,900元起，定位为兼顾通勤、露营与轻度越野的多用途全能车型。",
+     "preview": "The Traveler EV adopts what Jetour calls a \"global multi-faceted new box\" formula, blending styling, practicality and performance. A design ",
+     "preview_zh": "旅行者EV采用捷途所称的\"全球多面新盒子\"设计理念，融合造型、实用性与性能。由来自中国、韩国、美国、法国和意大利的设计团队打造其方正轮廓，车身宽高比为1.1，轴距与车长比为0.61。2,735毫米轴距、31处储物空间、150升前备厢以及放倒座椅后形成的2.5米纯平空间，共同支撑其",
+     "has_audio": true,
+     "audio": {
+      "id": 1080,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1.mp3",
+      "duration": 126.925,
+      "size_bytes": 762480,
+      "engine": "kokoro",
+      "voice": "af_heart",
+      "word_count": 301,
+      "has_timeline": true,
+      "alternates": [
+       {
+        "voice": "af_bella",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_af_bella.mp3",
+        "duration": 130.275,
+        "size_bytes": 782640,
+        "engine": "kokoro",
+        "word_count": 301,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_af_bella.json"
+       },
+       {
+        "voice": "am_michael",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_am_michael.mp3",
+        "duration": 138.975,
+        "size_bytes": 834768,
+        "engine": "kokoro",
+        "word_count": 301,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_am_michael.json"
+       },
+       {
+        "voice": "bf_emma",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_bf_emma.mp3",
+        "duration": 119.325,
+        "size_bytes": 716976,
+        "engine": "kokoro",
+        "word_count": 301,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_bf_emma.json"
+       },
+       {
+        "voice": "bm_george",
+        "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/en_c1_bm_george.mp3",
+        "duration": 128.475,
+        "size_bytes": 771840,
+        "engine": "kokoro",
+        "word_count": 301,
+        "has_timeline": true,
+        "timeline_url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/timeline/114/en_c1_bm_george.json"
+       }
+      ]
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1095.json"
+    }
+   ],
+   "ja": [
+    {
+     "content_hash": "24ed0c63c67efe6c",
+     "version_id": 1096,
+     "article_id": 114,
+     "level_code": "ja_n5",
+     "lang": "ja",
+     "level": 1,
+     "level_label": "N5 初級",
+     "title": "捷途の電気自動車「環遊者 EV」が発売、8.99万元から",
+     "title_zh": "捷途电动汽车“环游者 EV”上市，8.99万元起",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 69,
+     "reading_minutes": 0.2,
+     "lead": "中国の車の会社・捷途が新しい電気自動車を出しました。名前は「環遊者 EV」です。",
+     "lead_zh": "中国汽车公司捷途推出了一款新的电动汽车。名字叫“环游者 EV”。",
+     "preview": "11月24日、北京で発表会がありました。",
+     "preview_zh": "11月24日，在北京举行了发布会。",
+     "has_audio": true,
+     "audio": {
+      "id": 1081,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n5.mp3",
+      "duration": 16.725,
+      "size_bytes": 99792,
+      "engine": "kokoro",
+      "voice": "jf_alpha",
+      "word_count": 36,
+      "has_timeline": true
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1096.json"
+    },
+    {
+     "content_hash": "4d396b1abea279d1",
+     "version_id": 1097,
+     "article_id": 114,
+     "level_code": "ja_n4",
+     "lang": "ja",
+     "level": 2,
+     "level_label": "N4 初級",
+     "title": "捷途の電気自動車「環遊者EV」が発売、8.99万元から",
+     "title_zh": "捷途电动汽车“环游者EV”上市，8.99万元起",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 123,
+     "reading_minutes": 0.4,
+     "lead": "中国の車メーカー捷途が、初めての電気自動車を売り出しました。価格は8.99万元からです。",
+     "lead_zh": "中国汽车厂商捷途推出了首款电动汽车。价格8.99万元起。",
+     "preview": "11月24日、捷途は北京で発表会を開きました。新しい車の名前は「環遊者EV」です。",
+     "preview_zh": "11月24日，捷途在北京举行了发布会。新车名为“环游者EV”。",
+     "has_audio": true,
+     "audio": {
+      "id": 1082,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n4.mp3",
+      "duration": 28.575,
+      "size_bytes": 170928,
+      "engine": "kokoro",
+      "voice": "jf_alpha",
+      "word_count": 60,
+      "has_timeline": true
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1097.json"
+    },
+    {
+     "content_hash": "7211327714c915bd",
+     "version_id": 1098,
+     "article_id": 114,
+     "level_code": "ja_n3",
+     "lang": "ja",
+     "level": 3,
+     "level_label": "N3 中級",
+     "title": "捷途、初のEV「環遊者EV」を発売　8.99万元から",
+     "title_zh": "捷途首款纯电车型“环游者EV”上市，8.99万元起",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 181,
+     "reading_minutes": 0.6,
+     "lead": "中国の自動車ブランド捷途が初めての電気自動車を発表しました。通勤にもアウトドアにも使える一台で、価格は8.99万元からです。",
+     "lead_zh": "中国汽车品牌捷途发布了旗下首款纯电动汽车。这是一款既能通勤又能满足户外需求的车型，售价8.99万元起。",
+     "preview": "11月24日、捷途は北京で発表会を開き、環遊者EVを正式に発売しました。都会の通勤、キャンプ、走りの楽しさを一つにまとめた車だと説明しています。",
+     "preview_zh": "11月24日，捷途在北京举行发布会，正式推出环游者EV。官方称这是一款集城市通勤、露营和驾驶乐趣于一体的车型。",
+     "has_audio": true,
+     "audio": {
+      "id": 1083,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n3.mp3",
+      "duration": 36.125,
+      "size_bytes": 217152,
+      "engine": "kokoro",
+      "voice": "jf_alpha",
+      "word_count": 74,
+      "has_timeline": true
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1098.json"
+    },
+    {
+     "content_hash": "1ce764d2576f7f1f",
+     "version_id": 1099,
+     "article_id": 114,
+     "level_code": "ja_n2",
+     "lang": "ja",
+     "level": 4,
+     "level_label": "N2 中高級",
+     "title": "Jetour、初のEV「環遊者EV」を発売　8.99万元から",
+     "title_zh": "Jetour首款纯电车型“环游者EV”上市，8.99万元起",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 231,
+     "reading_minutes": 0.8,
+     "lead": "Jetourは11月24日、北京で発表会を開き、ブランド初の純電気自動車「環遊者EV」を発売した。都内通勤からキャンプ、悪路走行まで幅広く対応する「多面ボックス」として位置づけている。",
+     "lead_zh": "Jetour于11月24日在北京举行发布会，推出品牌首款纯电动汽车“环游者EV”。该车定位为可广泛满足市内通勤、露营及烂路行驶需求的“多面盒子”。",
+     "preview": "車両は中国、韓国、米国、フランス、イタリアなどのデザイナーが参加して設計され、全長2735ミリのホイールベースと31カ所の収納、150リットルのフロントトランクを備える。後席を倒せば長さ2.5メートルの就寝スペースになる。",
+     "preview_zh": "该车由中国、韩国、美国、法国、意大利等国的设计师参与设计，拥有2735毫米的轴距、31处储物空间和150升的前备厢。放倒后排座椅后可形成长2.5米的睡眠空间。",
+     "has_audio": true,
+     "audio": {
+      "id": 1076,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n2.mp3",
+      "duration": 47.225,
+      "size_bytes": 296928,
+      "engine": "kokoro",
+      "voice": "jf_alpha",
+      "word_count": 99,
+      "has_timeline": true
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1099.json"
+    },
+    {
+     "content_hash": "904ec68db63632bb",
+     "version_id": 1100,
+     "article_id": 114,
+     "level_code": "ja_n1",
+     "lang": "ja",
+     "level": 5,
+     "level_label": "N1 上級",
+     "title": "捷途、初のEV「環遊者」を発売　8.99万元から",
+     "title_zh": "捷途首款纯电动车“环游者”上市，8.99万元起",
+     "has_translation": true,
+     "topic": "lifestyle",
+     "source": "toodaylab",
+     "source_url": "https://www.toodaylab.com/84305",
+     "image": {
+      "type": "photo",
+      "url": "https://images.unsplash.com/photo-1625640021771-da422afa6a32?ixid=M3wxMDk3Mzk1fDB8MXxzZWFyY2h8MXx8amlldHUlMjBsYXVuY2hlcyUyMHRvdXJlcnxlbnwwfDB8fHwxNzk2MTE5NDcxfDA&ixlib=rb-4.1.0&w=1600&q=75&fm=jpg&fit=max",
+      "provider": "unsplash",
+      "credit": "Photo by Mehmet Talha Onuk on Unsplash",
+      "author": "Mehmet Talha Onuk",
+      "credit_url": "https://unsplash.com/@mtonuk?utm_source=daily-english-news&utm_medium=referral",
+      "source": "Unsplash",
+      "source_url": "https://unsplash.com/photos/man-in-black-jacket-riding-black-sports-bike-on-road-during-daytime-2WwQGR-k3hU?utm_source=daily-english-news&utm_medium=referral",
+      "fallback": {
+       "type": "gradient",
+       "from": "hsl(25, 42%, 62%)",
+       "to": "hsl(63, 46%, 48%)",
+       "label": "LIFESTYLE",
+       "seed": "ec59894769ea"
+      }
+     },
+     "published_date": "2026-12-01",
+     "word_count": 156,
+     "reading_minutes": 0.5,
+     "lead": "捷途は11月24日、北京で初の純電気自動車「環遊者EV」を発表した。価格は8.99万元からで、発売後20時間で予約が1万台を突破した。",
+     "lead_zh": "捷途于11月24日在北京发布了首款纯电动汽车“环游者EV”。起售价为8.99万元，上市20小时预订量突破1万台。",
+     "preview": "環遊者EVは「全球多面新方盒」を掲げ、通勤・キャンプ・走行性能の三つを両立させた。車内は快適装備を充実させ、15.6インチの中央画面を備える。",
+     "preview_zh": "环游者EV以“全球多面新方盒”为口号，兼顾通勤、露营和行驶性能三方面。车内舒适配置丰富，配备15.6英寸中控屏。",
+     "has_audio": true,
+     "audio": {
+      "id": 1077,
+      "url": "https://pub-aba43a6fb1db4dc08fede1dbc81f3241.r2.dev/audio/114/ja_n1.mp3",
+      "duration": 34.5,
+      "size_bytes": 206496,
+      "engine": "kokoro",
+      "voice": "jf_alpha",
+      "word_count": 76,
+      "has_timeline": true
+     },
+     "detail_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/versions/1100.json"
+    }
+   ]
+  }
+ },
+ "dates": [
+  "2026-12-01",
+  "2026-11-30",
+  "2026-11-29",
+  "2026-11-28",
+  "2026-11-27",
+  "2026-11-26",
+  "2026-11-25",
+  "2026-11-24",
+  "2026-11-23",
+  "2026-11-22",
+  "2026-11-21",
+  "2026-11-20",
+  "2026-11-19",
+  "2026-11-18"
+ ],
+ "base_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content",
+ "index_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c419a078/content/data/index.json",
+ "version": {
+  "published_at": "2026-12-02T12:51:03.111310+00:00",
+  "content_hash": "3b510e0fe481",
+  "tip": "本文件即最新版；若published_at 明显早于当前时间，说明命中了 CDN 旧缓存"
+ },
+ "levels": [
+  {
+   "code": "en_a1",
+   "label": "A1 入门",
+   "lang": "en",
+   "level": 1
+  },
+  {
+   "code": "en_a2",
+   "label": "A2 初级",
+   "lang": "en",
+   "level": 2
+  },
+  {
+   "code": "en_b1",
+   "label": "B1 中级",
+   "lang": "en",
+   "level": 3
+  },
+  {
+   "code": "en_b2",
+   "label": "B2 中高级",
+   "lang": "en",
+   "level": 4
+  },
+  {
+   "code": "en_c1",
+   "label": "C1 高级",
+   "lang": "en",
+   "level": 5
+  },
+  {
+   "code": "ja_n5",
+   "label": "N5 初級",
+   "lang": "ja",
+   "level": 1
+  },
+  {
+   "code": "ja_n4",
+   "label": "N4 初級",
+   "lang": "ja",
+   "level": 2
+  },
+  {
+   "code": "ja_n3",
+   "label": "N3 中級",
+   "lang": "ja",
+   "level": 3
+  },
+  {
+   "code": "ja_n2",
+   "label": "N2 中高級",
+   "lang": "ja",
+   "level": 4
+  },
+  {
+   "code": "ja_n1",
+   "label": "N1 上級",
+   "lang": "ja",
+   "level": 5
+  }
+ ]
+}
