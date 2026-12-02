@@ -95,3 +95,27 @@ def test_strict_mode_is_unchanged_for_english():
     joined = " ".join(u[0] for u in units)
     assert "twenty" not in joined
     assert "frog" in joined
+
+
+def test_ascii_period_matches_ideographic_full_stop():
+    """引擎给的是 ASCII `.`，正文是 `。`：必须对上句号，不能跳去匹配小数点。
+
+    真实事故（article 113 ja_n5）：`find('.')` 越过句号找上了 `16.5` 的小数点，
+    cursor 一次性跳过 20 个字符，后半段全部错位，时间轴揉成一团。
+    """
+    spoken = normalize_for_tts("出ました。アメリカで16.5万枚売れました。")
+    bounds = _bounds([("出", 0.0, 0.2), ("まし", 0.2, 0.3), ("た", 0.5, 0.3),
+                      (".", 0.8, 0.2), ("アメリカ", 1.0, 0.6), ("で", 1.6, 0.2),
+                      ("十", 1.8, 0.2), ("六", 2.0, 0.2), (".", 2.2, 0.1),
+                      ("五", 2.3, 0.2), ("万", 2.5, 0.2), ("枚", 2.7, 0.2),
+                      ("売れ", 2.9, 0.4), ("まし", 3.3, 0.3), ("た", 3.6, 0.3),
+                      (".", 3.9, 0.2)])
+    units = _map_boundaries_to_text(bounds, spoken, sequential=True)
+    # 句号那一段必须还在 0.8 秒附近（而不是被小数点那一条抢占到 2.2 秒）
+    stop = next(u for u in units if u[0] == "。")
+    assert abs(stop[1] - 0.8) < 0.2, f"句号落在 {stop[1]:.2f}s，说明匹配到了小数点"
+    # 美洲那句的开始时间必须对得上
+    america = next(u for u in units if u[0].startswith("アメリカ"))
+    assert abs(america[1] - 1.0) < 0.25, f"アメリカ 落在 {america[1]:.2f}s"
+    # 全篇覆盖到最后一个 boundary
+    assert units[-1][2] > 3.8

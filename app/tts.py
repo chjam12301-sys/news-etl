@@ -116,12 +116,32 @@ def _pick_voice(lang: str) -> str:
     return settings.tts_voice_ja if lang == "ja" else settings.tts_voice_en
 
 
-def _nfkc_same_len(text: str) -> str:
-    """NFKC 归一化，但只在**长度不变**时采用。
+#: 中日标点 → ASCII（全部 1:1，翻译后长度不变，字符下标仍然成立）
+_PUNCT_FOLD = str.maketrans({
+    "。": ".", "、": ",", "．": ".", "，": ",",
+    "！": "!", "？": "?", "：": ":", "；": ";",
+})
 
-    misaki 会把全角数字原样吐出来（正文 `11月` → `１１月`），不归一化就找不到；
-    而半角浊音（`ｶﾞ` → `ガ`）这类归一化会改变长度，字符下标就对不上了 —— 宁可不换。
+
+def _align_key(text: str) -> str:
+    """对齐用的规范化：NFKC + 中日标点折叠，且**长度必须不变**。
+
+    - NFKC：misaki 会把数字原样吐成全角（正文 `11月` → `１１月`），不归一化找不到；
+    - 标点折叠：引擎吐的是 ASCII `.` / `,`，正文是 `。` / `、`。不折叠时 `find('.')`
+      会越过句号一路找到 `16.5` 的小数点（实测 article 113 ja_n5），cursor 一下
+      跳过十几个字符，后面的词全部错位 —— 比「找不到」更糟，它会静默地把时间轴
+      揉成一团。
+    - 长度不变：半角浊音（`ｶﾞ` → `ガ`）这类归一化会改变长度，字符下标就对不上了，
+      此时宁可退回原文。
     """
+    norm = unicodedata.normalize("NFKC", text)
+    if len(norm) != len(text):
+        norm = text
+    return norm.translate(_PUNCT_FOLD)
+
+
+def _nfkc_same_len(text: str) -> str:
+    """兼容旧名：只做 NFKC（长度可能变化时不采用）。"""
     norm = unicodedata.normalize("NFKC", text)
     return norm if len(norm) == len(text) else text
 
@@ -142,7 +162,7 @@ def _anchor_and_spread(
         btext = (b.get("text") or "").strip()
         if not btext:
             continue
-        key = _nfkc_same_len(btext)
+        key = _align_key(btext)
         start = b.get("offset", 0) / TICKS_PER_SECOND
         dur = b.get("duration", 0) / TICKS_PER_SECOND
         items.append((key, start, start + max(dur, 0.04)))
@@ -239,7 +259,7 @@ def _map_boundaries_to_text(
     匹配前两侧都做 NFKC：misaki 输出全角数字（正文 `11月` → `１１月`），不归一化
     连字符数都对不上。
     """
-    hay = _nfkc_same_len(spoken)
+    hay = _align_key(spoken)
 
     # 1) 精确子串定位
     spans: list[tuple[int, int, float, float]] = []  # (cs, ce, t_start, t_end)
@@ -252,7 +272,7 @@ def _map_boundaries_to_text(
             btext = (b.get("text") or "").strip()
             if not btext:
                 continue
-            key = _nfkc_same_len(btext)
+            key = _align_key(btext)
             idx = hay.find(key, cursor)
             if idx == -1:
                 idx = hay.find(key)
