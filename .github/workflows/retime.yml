@@ -76,6 +76,9 @@ jobs:
 
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           TTS_ENGINE: kokoro
+          # 临时：让 _synth_kokoro 打印每个合成 chunk 的 token/帧结构，
+          # 定位「时间轴短于音频」到底是分块丢了还是帧分错了。定位完删掉。
+          TTS_DEBUG_CHUNKS: ${{ inputs.limit != '0' && '1' || '' }}
         run: |
           python scripts/retime_audio.py --lang "${{ inputs.lang }}" \
             --limit "${{ inputs.limit }}" --article "${{ inputs.article }}" --only-bad

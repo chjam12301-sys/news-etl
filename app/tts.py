@@ -581,13 +581,30 @@ async def _synth_kokoro(text: str, lang: str, voice: str | None = None) -> TTSRe
             result_iter = pipeline.generate_from_tokens(ja_tokens, voice=voice)
         else:
             result_iter = pipeline(spoken, voice=voice)
-        for result in result_iter:
+        for index, result in enumerate(result_iter):
             audio = getattr(result, "audio", None)
             toks = getattr(result, "tokens", None)
+            pdur = getattr(result, "pred_dur", None)
             if audio is None and isinstance(result, (tuple, list)):
                 audio = result[2] if len(result) > 2 else None
             if audio is None or not len(audio):
                 continue
+            if os.environ.get("TTS_DEBUG_CHUNKS"):
+                # 排障用：时间轴偏短时靠这几行区分「分块丢了」还是「帧分错了」
+                kept = sum(
+                    sum(1 for ch in ((getattr(t, "phonemes", "") or "") + (getattr(t, "whitespace", "") or ""))
+                        if ch in vocab)
+                    for t in (toks or [])
+                )
+                log.info(
+                    "[tts] chunk#%d audio=%.2fs tokens=%s pred_dur=%s frames=%s kept=%s first=%r last=%r",
+                    index, len(audio) / KOKORO_SAMPLE_RATE, len(toks) if toks else 0,
+                    len(pdur) if pdur is not None else None,
+                    int(sum(int(v) for v in pdur.tolist())) if pdur is not None else None,
+                    kept,
+                    (getattr(toks[0], "text", "") if toks else ""),
+                    (getattr(toks[-1], "text", "") if toks else ""),
+                )
             chunks_audio.append(audio)
             if lang == "ja" and toks:
                 for txt, st, et in _kokoro_chunk_timings(toks, getattr(result, "pred_dur", None), vocab):
