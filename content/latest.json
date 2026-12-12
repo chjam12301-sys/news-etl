@@ -1,7 +1,7 @@
 {
- "ref": "c1b9fe6aa59678666163ccf31588ca2397bf9a59",
- "updated_at": "2026-12-12T11:31:04.321344+00:00",
- "index_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@c1b9fe6aa59678666163ccf31588ca2397bf9a59/content/index.json",
+ "ref": "7e793b199e38429142b7ba7797a1f21aeb401b66",
+ "updated_at": "2026-12-12T11:57:44.797892+00:00",
+ "index_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@7e793b199e38429142b7ba7797a1f21aeb401b66/content/index.json",
  "main_index_url": "https://cdn.jsdelivr.net/gh/chjam12301-sys/news-etl@main/content/index.json",
  "hint": "取 index_url（固定 ref，无缓存问题）；若想每次都拿最新，可读 main_index_url 但需自行校验 其 version.published_at 是否够新"
 }
